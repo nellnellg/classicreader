@@ -427,16 +427,21 @@ const ink = (() => {
   }
   const CURSOR = { read: ["#f2c335", "#222"], yellow: ["#f2c335", "#f2c335"], red: ["#d6453a", "#d6453a"], blue: ["#3b78d8", "#3b78d8"],
     green: ["#4caf6a", "#4caf6a"], graphite: ["#555", "#222"], eraser: ["#f3a6b5", "#f3a6b5"] };
-  pencilCursor(...CURSOR.read);
+  function pick(tool) {
+    api.tool = tool;
+    $$(".tool").forEach((t) => { const on = t.dataset.tool === tool; t.classList.toggle("on", on); t.setAttribute("aria-pressed", String(on)); });
+    document.body.classList.toggle("drawing", tool !== "read");
+    pencilCursor(...CURSOR[tool]);
+  }
+  // Start with the graphite pencil in hand. On touch screens start in reading
+  // mode instead, because drawing mode would stop the finger from scrolling.
+  pick(matchMedia("(pointer: coarse)").matches ? "read" : "graphite");
 
   $(".tray").addEventListener("click", (e) => {
     const b = e.target.closest(".tool");
     if (!b) return;
     if (b.dataset.tool === "clear") { byPage.clear(); sheet = []; draw(); return; }
-    api.tool = b.dataset.tool;
-    $$(".tool").forEach((t) => { const on = t === b; t.classList.toggle("on", on); t.setAttribute("aria-pressed", String(on)); });
-    document.body.classList.toggle("drawing", api.tool !== "read");
-    pencilCursor(...CURSOR[api.tool]);
+    pick(b.dataset.tool);
   });
 
   api.reset = () => { byPage.clear(); sheet = []; size(); };
