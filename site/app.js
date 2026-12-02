@@ -12,7 +12,7 @@ const lib = (name) => `<span class="lib ${esc(name)}">${esc(name)}</span>`;
 const ROMAN = ["", "I", "II", "III"];
 
 async function getJSON(path) {
-  const r = await fetch(path);
+  const r = await fetch(path, { cache: "no-cache" }); // revalidate, never use a stale copy
   if (!r.ok) throw new Error(path + " " + r.status);
   return r.json();
 }
