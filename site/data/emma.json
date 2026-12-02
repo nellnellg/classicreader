@@ -1,0 +1,265 @@
+{
+ "id": "emma",
+ "title": "Emma",
+ "author": "Jane Austen",
+ "year": 1815,
+ "excerpt": "Emma Woodhouse, handsome, clever, and rich, with a comfortable home and happy disposition, seemed to unite some of the best blessings of existence; and had lived nearly twenty-one years in the world with very little to distress or vex her.\n\nShe was the youngest of the two daughters of a most affectionate, indulgent father; and had, in consequence of her sister's marriage, been mistress of his house from a very early period. Her mother had died too long ago for her to have more than an indistinct remembrance of her caresses; and her place had been supplied by an excellent woman as governess, who had fallen little short of a mother in affection.\n\nSixteen years had Miss Taylor been in Mr. Woodhouse's family, less as a governess than a friend, very fond of both daughters, but particularly of Emma. Between _them_ it was more the intimacy of sisters. Even before Miss Taylor had ceased to hold the nominal office of governess, the mildness of her temper had hardly allowed her to impose any restraint; and the shadow of authority being now long passed away, they had been living together as friend and friend very mutually attached, and Emma doing just what she liked; highly esteeming Miss Taylor's judgment, but directed chiefly by her own.\n\nThe real evils, indeed, of Emma's situation were the power of having rather too much her own way, and a disposition to think a little too well of herself; these were the disadvantages which threatened alloy to her many enjoyments. The danger, however, was at present so unperceived, that they did not by any means rank as misfortunes with her.\n\nSorrow came — a gentle sorrow — but not at all in the shape of any disagreeable consciousness. — Miss Taylor married. It was Miss Taylor's loss which first brought grief. It was on the wedding-day of this beloved friend that Emma first sat in mournful thought of any continuance. The wedding over, and the bride-people gone, her father and herself were left to dine together, with no prospect of a third to cheer a long evening. Her father composed himself to sleep after dinner, as usual, and she had then only to sit and think of what she had lost.",
+ "difficulty": {
+  "library": "NLTK",
+  "words": 3252,
+  "sentences": 172,
+  "syllables": 4934,
+  "avg_sentence_len": 18.9,
+  "longest_sentence": 113,
+  "modern_avg": 12,
+  "times_modern": 1.6,
+  "flesch": 59.3,
+  "grade": 9.7,
+  "band": "fairly difficult"
+ },
+ "glossary": {
+  "library": "NLTK",
+  "items": [
+   {
+    "word": "governess",
+    "count": 3,
+    "gloss": "a woman entrusted with the care and supervision of a child (especially in a private home)",
+    "kind": "modern sense"
+   },
+   {
+    "word": "humours",
+    "count": 2,
+    "gloss": "a characteristic (habitual or relatively temporary) state of feeling",
+    "kind": "modern sense"
+   },
+   {
+    "word": "alloy",
+    "count": 1,
+    "gloss": "a mixture containing two or more metallic elements or metallic and nonmetallic elements usually fused together or dissolving into each other when molten",
+    "kind": "modern sense"
+   },
+   {
+    "word": "amiable",
+    "count": 1,
+    "gloss": "disposed to please; - Hal Hinson",
+    "kind": "modern sense"
+   },
+   {
+    "word": "backgammon",
+    "count": 1,
+    "gloss": "a board game for two players; pieces move according to throws of the dice",
+    "kind": "modern sense"
+   },
+   {
+    "word": "charmingly",
+    "count": 1,
+    "gloss": "in a charming manner",
+    "kind": "modern sense"
+   },
+   {
+    "word": "chuse",
+    "count": 1,
+    "gloss": "old spelling of “choose”",
+    "kind": "old spelling"
+   },
+   {
+    "word": "connexions",
+    "count": 1,
+    "gloss": "old spelling of “connections”",
+    "kind": "old spelling"
+   },
+   {
+    "word": "curtseys",
+    "count": 1,
+    "gloss": "bending the knees; a gesture of respect made by women",
+    "kind": "modern sense"
+   },
+   {
+    "word": "dearest",
+    "count": 1,
+    "gloss": "a beloved person; used as terms of endearment",
+    "kind": "modern sense"
+   },
+   {
+    "word": "dearly",
+    "count": 1,
+    "gloss": "in a sincere and heartfelt manner",
+    "kind": "modern sense"
+   },
+   {
+    "word": "deathbed",
+    "count": 1,
+    "gloss": "the last few hours before death",
+    "kind": "modern sense"
+   },
+   {
+    "word": "endeavour",
+    "count": 1,
+    "gloss": "a purposeful or industrious undertaking (especially one that requires effort or boldness)",
+    "kind": "modern sense"
+   },
+   {
+    "word": "endeavouring",
+    "count": 1,
+    "gloss": "a purposeful or industrious undertaking (especially one that requires effort or boldness)",
+    "kind": "modern sense"
+   },
+   {
+    "word": "fondly",
+    "count": 1,
+    "gloss": "with fondness; with love",
+    "kind": "modern sense"
+   }
+  ]
+ },
+ "cast": {
+  "library": "spaCy",
+  "items": [
+   {
+    "name": "Miss Taylor",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 23
+   },
+   {
+    "name": "Emma",
+    "aliases": [
+     "Emma Woodhouse"
+    ],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 20
+   },
+   {
+    "name": "Mr. Knightley",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 13
+   },
+   {
+    "name": "Mr. Weston",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 12
+   },
+   {
+    "name": "Mr. Woodhouse",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 6
+   },
+   {
+    "name": "Hartfield",
+    "aliases": [],
+    "label": "GPE",
+    "kind": "place",
+    "count": 5
+   },
+   {
+    "name": "James",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 5
+   },
+   {
+    "name": "Mr. Elton",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 5
+   },
+   {
+    "name": "Isabella",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 4
+   },
+   {
+    "name": "London",
+    "aliases": [],
+    "label": "GPE",
+    "kind": "place",
+    "count": 2
+   },
+   {
+    "name": "Hannah",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 2
+   },
+   {
+    "name": "Highbury",
+    "aliases": [],
+    "label": "FAC",
+    "kind": "place",
+    "count": 2
+   },
+   {
+    "name": "Sorrow",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 1
+   },
+   {
+    "name": "Mrs. Weston",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 1
+   }
+  ]
+ },
+ "cores": {
+  "library": "spaCy",
+  "items": [
+   {
+    "sentence": "Matrimony, as the origin of change, was always disagreeable; and he was by no means yet reconciled to his own daughter's marrying, nor could ever speak of her but with compassion, though it had been entirely a match of affection, when he was now obliged to part with Miss Taylor too; and from his habits of gentle selfishness, and of being never able to suppose that other people could feel differently from himself, he was very much disposed to think Miss Taylor had done as sad a thing for herself as for them, and would have been a great deal happier if she had spent all the rest of her life at Hartfield.",
+    "length": 113,
+    "subject": "Matrimony",
+    "verb": "was",
+    "object": "disagreeable",
+    "side_clauses": 11
+   },
+   {
+    "sentence": "\"We should not like her so well as we do, sir, if we could suppose it; but she knows how much the marriage is to Miss Taylor's advantage; she knows how very acceptable it must be, at Miss Taylor's time of life, to be settled in a home of her own, and how important to her to be secure of a comfortable provision, and therefore cannot allow herself to feel so much pain as pleasure.",
+    "length": 76,
+    "subject": "We",
+    "verb": "should not like",
+    "object": "her",
+    "side_clauses": 10
+   },
+   {
+    "sentence": "The evil of the actual disparity in their ages (and Mr. Woodhouse had not married early) was much increased by his constitution and habits; for having been a valetudinarian all his life, without activity of mind or body, he was a much older man in ways than in years; and though everywhere beloved for the friendliness of his heart and his amiable temper, his talents could not have recommended him at any time.",
+    "length": 72,
+    "subject": "he",
+    "verb": "was",
+    "object": "a much older man in ways than in …",
+    "side_clauses": 4
+   },
+   {
+    "sentence": "\"\n\nMr. Knightley, in fact, was one of the few people who could see faults in Emma Woodhouse, and the only one who ever told her of them: and though this was not particularly agreeable to Emma herself, she knew it would be so much less so to her father, that she would not have him really suspect such a circumstance as her not being thought perfect by every body.",
+    "length": 68,
+    "subject": "Mr. Knightley",
+    "verb": "was",
+    "object": "one of the few people who could see …",
+    "side_clauses": 8
+   },
+   {
+    "sentence": "Even before Miss Taylor had ceased to hold the nominal office of governess, the mildness of her temper had hardly allowed her to impose any restraint; and the shadow of authority being now long passed away, they had been living together as friend and friend very mutually attached, and Emma doing just what she liked; highly esteeming Miss Taylor's judgment, but directed chiefly by her own.",
+    "length": 66,
+    "subject": "the mildness of her temper",
+    "verb": "had allowed",
+    "object": null,
+    "side_clauses": 10
+   }
+  ]
+ }
+}

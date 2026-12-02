@@ -1,0 +1,221 @@
+{
+ "id": "alice",
+ "title": "Alice's Adventures in Wonderland",
+ "author": "Lewis Carroll",
+ "year": 1865,
+ "excerpt": "Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do: once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it, 'and what is the use of a book,' thought Alice 'without pictures or conversation?'\n\nSo she was considering in her own mind (as well as she could, for the hot day made her feel very sleepy and stupid), whether the pleasure of making a daisy-chain would be worth the trouble of getting up and picking the daisies, when suddenly a White Rabbit with pink eyes ran close by her.\n\nThere was nothing so VERY remarkable in that; nor did Alice think it so VERY much out of the way to hear the Rabbit say to itself, 'Oh dear! Oh dear! I shall be late!' (when she thought it over afterwards, it occurred to her that she ought to have wondered at this, but at the time it all seemed quite natural); but when the Rabbit actually TOOK A WATCH OUT OF ITS WAISTCOAT-POCKET, and looked at it, and then hurried on, Alice started to her feet, for it flashed across her mind that she had never before seen a rabbit with either a waistcoat-pocket, or a watch to take out of it, and burning with curiosity, she ran across the field after it, and fortunately was just in time to see it pop down a large rabbit-hole under the hedge.\n\nIn another moment down went Alice after it, never once considering how in the world she was to get out again.\n\nThe rabbit-hole went straight on like a tunnel for some way, and then dipped suddenly down, so suddenly that Alice had not a moment to think about stopping herself before she found herself falling down a very deep well.\n\nEither the well was very deep, or she fell very slowly, for she had plenty of time as she went down to look about her and to wonder what was going to happen next. First, she tried to look down and make out what she was coming to, but it was too dark to see anything; then she looked at the sides of the well, and noticed that they were filled with cupboards and book-shelves; here and there she saw maps and pictures hung upon pegs. She took down a jar from one of the shelves as she passed; it was labelled 'ORANGE MARMALADE', but to her great disappointment it was empty: she did not like to drop the jar for fear of killing somebody, so managed to put it into one of the cupboards as she fell past it.",
+ "difficulty": {
+  "library": "NLTK",
+  "words": 2095,
+  "sentences": 83,
+  "syllables": 2946,
+  "avg_sentence_len": 25.2,
+  "longest_sentence": 104,
+  "modern_avg": 12,
+  "times_modern": 2.1,
+  "flesch": 62.3,
+  "grade": 10.8,
+  "band": "plain English"
+ },
+ "glossary": {
+  "library": "NLTK",
+  "items": [
+   {
+    "word": "cupboards",
+    "count": 2,
+    "gloss": "a small room (or recess) or cabinet used for storage space",
+    "kind": "modern sense"
+   },
+   {
+    "word": "brightened",
+    "count": 1,
+    "gloss": "make lighter or brighter",
+    "kind": "modern sense"
+   },
+   {
+    "word": "centre",
+    "count": 1,
+    "gloss": "a low-lying region in central France",
+    "kind": "modern sense"
+   },
+   {
+    "word": "croquet",
+    "count": 1,
+    "gloss": "a game in which players hit a wooden ball through a series of hoops; the winner is the first to traverse all the hoops and hit a peg",
+    "kind": "modern sense"
+   },
+   {
+    "word": "currants",
+    "count": 1,
+    "gloss": "any of several tart red or black berries used primarily for jellies and jams",
+    "kind": "modern sense"
+   },
+   {
+    "word": "curtsey",
+    "count": 1,
+    "gloss": "bending the knees; a gesture of respect made by women",
+    "kind": "modern sense"
+   },
+   {
+    "word": "custard",
+    "count": 1,
+    "gloss": "sweetened mixture of milk and eggs baked or boiled or frozen",
+    "kind": "modern sense"
+   },
+   {
+    "word": "daisies",
+    "count": 1,
+    "gloss": "any of numerous composite plants having flower heads with well-developed ray flowers usually arranged in a single whorl",
+    "kind": "modern sense"
+   },
+   {
+    "word": "flavour",
+    "count": 1,
+    "gloss": "the general atmosphere of a place or situation and the effect that it has on people",
+    "kind": "modern sense"
+   },
+   {
+    "word": "hedge",
+    "count": 1,
+    "gloss": "a fence formed by a row of closely planted shrubs or bushes",
+    "kind": "modern sense"
+   },
+   {
+    "word": "peeped",
+    "count": 1,
+    "gloss": "look furtively",
+    "kind": "modern sense"
+   },
+   {
+    "word": "pegs",
+    "count": 1,
+    "gloss": "a wooden pin pushed or driven into a surface",
+    "kind": "modern sense"
+   },
+   {
+    "word": "saucer",
+    "count": 1,
+    "gloss": "something with a round shape resembling a flat circular plate",
+    "kind": "modern sense"
+   },
+   {
+    "word": "schoolroom",
+    "count": 1,
+    "gloss": "a room in a school where lessons take place",
+    "kind": "modern sense"
+   },
+   {
+    "word": "scolded",
+    "count": 1,
+    "gloss": "censure severely or angrily",
+    "kind": "modern sense"
+   }
+  ]
+ },
+ "cast": {
+  "library": "spaCy",
+  "items": [
+   {
+    "name": "Alice",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 28
+   },
+   {
+    "name": "Dinah",
+    "aliases": [],
+    "label": "GPE",
+    "kind": "place",
+    "count": 2
+   },
+   {
+    "name": "Latitude",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 1
+   },
+   {
+    "name": "Longitude",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 1
+   },
+   {
+    "name": "Antipathies",
+    "aliases": [],
+    "label": "ORG",
+    "kind": "group",
+    "count": 1
+   },
+   {
+    "name": "New Zealand",
+    "aliases": [],
+    "label": "GPE",
+    "kind": "place",
+    "count": 1
+   },
+   {
+    "name": "Australia",
+    "aliases": [],
+    "label": "GPE",
+    "kind": "place",
+    "count": 1
+   },
+   {
+    "name": "White Rabbit",
+    "aliases": [],
+    "label": "FAC",
+    "kind": "place",
+    "count": 1
+   }
+  ]
+ },
+ "cores": {
+  "library": "spaCy",
+  "items": [
+   {
+    "sentence": "(when she thought it over afterwards, it occurred to her that she ought to have wondered at this, but at the time it all seemed quite natural); but when the Rabbit actually TOOK A WATCH OUT OF ITS WAISTCOAT-POCKET, and looked at it, and then hurried on, Alice started to her feet, for it flashed across her mind that she had never before seen a rabbit with either a waistcoat-pocket, or a watch to take out of it, and burning with curiosity, she ran across the field after it, and fortunately was just in time to see it pop down a large rabbit-hole under the hedge.",
+    "length": 109,
+    "subject": "it",
+    "verb": "occurred",
+    "object": null,
+    "side_clauses": 16
+   },
+   {
+    "sentence": "No, I'll look first,' she said, 'and see whether it's marked \"poison\" or not'; for she had read several nice little histories about children who had got burnt, and eaten up by wild beasts and other unpleasant things, all because they WOULD not remember the simple rules their friends had taught them: such as, that a red-hot poker will burn you if you hold it too long; and that if you cut your finger VERY deeply with a knife, it usually bleeds; and she had never forgotten that, if you drink much from a bottle marked 'poison,' it is almost certain to disagree with you, sooner or later.",
+    "length": 109,
+    "subject": "she",
+    "verb": "had read",
+    "object": "several nice little histories about children who had …",
+    "side_clauses": 15
+   },
+   {
+    "sentence": "when she got to the door, she found she had forgotten the little golden key, and when she went back to the table for it, she found she could not possibly reach it: she could see it quite plainly through the glass, and she tried her best to climb up one of the legs of the table, but it was too slippery; and when she had tired herself out with trying, the poor little thing sat down and cried.\n\n'Come, there's no use in crying like that!'",
+    "length": 87,
+    "subject": "she",
+    "verb": "could see",
+    "object": "it",
+    "side_clauses": 14
+   },
+   {
+    "sentence": "There seemed to be no use in waiting by the little door, so she went back to the table, half hoping she might find another key on it, or at any rate a book of rules for shutting people up like telescopes: this time she found a little bottle on it, ('which certainly was not here before,' said Alice,) and round the neck of the bottle was a paper label, with the words 'DRINK ME' beautifully printed on it in large letters.",
+    "length": 82,
+    "subject": "Alice, )",
+    "verb": "said",
+    "object": null,
+    "side_clauses": 9
+   },
+   {
+    "sentence": "Which way?', holding her hand on the top of her head to feel which way it was growing, and she was quite surprised to find that she remained the same size: to be sure, this generally happens when one eats cake, but Alice had got so much into the way of expecting nothing but out-of-the-way things to happen, that it seemed quite dull and stupid for life to go on in the common way.",
+    "length": 77,
+    "subject": "this",
+    "verb": "happens",
+    "object": null,
+    "side_clauses": 12
+   }
+  ]
+ }
+}

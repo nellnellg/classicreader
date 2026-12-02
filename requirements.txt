@@ -1,0 +1,5 @@
+# NLTK pinned to the same version Pyodide 0.29.5 ships, so build and browser match.
+nltk==3.9.1
+spacy>=3.8,<3.9
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+pytest

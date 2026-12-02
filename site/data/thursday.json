@@ -1,0 +1,269 @@
+{
+ "id": "thursday",
+ "title": "The Man Who Was Thursday",
+ "author": "G. K. Chesterton",
+ "year": 1908,
+ "excerpt": "THE suburb of Saffron Park lay on the sunset side of London, as red and ragged as a cloud of sunset. It was built of a bright brick throughout; its sky-line was fantastic, and even its ground plan was wild. It had been the outburst of a speculative builder, faintly tinged with art, who called its architecture sometimes Elizabethan and sometimes Queen Anne, apparently under the impression that the two sovereigns were identical. It was described with some justice as an artistic colony, though it never in any definable way produced any art. But although its pretensions to be an intellectual centre were a little vague, its pretensions to be a pleasant place were quite indisputable. The stranger who looked for the first time at the quaint red houses could only think how very oddly shaped the people must be who could fit in to them. Nor when he met the people was he disappointed in this respect. The place was not only pleasant, but perfect, if once he could regard it not as a deception but rather as a dream. Even if the people were not \"artists,\" the whole was nevertheless artistic. That young man with the long, auburn hair and the impudent face — that young man was not really a poet; but surely he was a poem. That old gentleman with the wild, white beard and the wild, white hat — that venerable humbug was not really a philosopher; but at least he was the cause of philosophy in others. That scientific gentleman with the bald, egg-like head and the bare, bird-like neck had no real right to the airs of science that he assumed. He had not discovered anything new in biology; but what biological creature could he have discovered more singular than himself? Thus, and thus only, the whole place had properly to be regarded; it had to be considered not so much as a workshop for artists, but as a frail but finished work of art. A man who stepped into its social atmosphere felt as if he had stepped into a written comedy.",
+ "difficulty": {
+  "library": "NLTK",
+  "words": 3521,
+  "sentences": 228,
+  "syllables": 5453,
+  "avg_sentence_len": 15.4,
+  "longest_sentence": 54,
+  "modern_avg": 12,
+  "times_modern": 1.3,
+  "flesch": 60.1,
+  "grade": 8.7,
+  "band": "plain English"
+ },
+ "glossary": {
+  "library": "NLTK",
+  "items": [
+   {
+    "word": "anarchist",
+    "count": 5,
+    "gloss": "an advocate of anarchism",
+    "kind": "modern sense"
+   },
+   {
+    "word": "anarchism",
+    "count": 3,
+    "gloss": "a political theory favoring the abolition of governments",
+    "kind": "modern sense"
+   },
+   {
+    "word": "commemorates",
+    "count": 2,
+    "gloss": "mark by some ceremony or observation",
+    "kind": "modern sense"
+   },
+   {
+    "word": "impudent",
+    "count": 2,
+    "gloss": "marked by casual disrespect",
+    "kind": "modern sense"
+   },
+   {
+    "word": "lawlessness",
+    "count": 2,
+    "gloss": "a state of lawlessness and disorder (usually resulting from a failure of government)",
+    "kind": "modern sense"
+   },
+   {
+    "word": "abnegations",
+    "count": 1,
+    "gloss": "the denial and rejection of a doctrine or belief",
+    "kind": "modern sense"
+   },
+   {
+    "word": "afterglow",
+    "count": 1,
+    "gloss": "a glow sometimes seen in the sky after sunset",
+    "kind": "modern sense"
+   },
+   {
+    "word": "anarchic",
+    "count": 1,
+    "gloss": "without law or control",
+    "kind": "modern sense"
+   },
+   {
+    "word": "auburn",
+    "count": 1,
+    "gloss": "(of hair) colored a moderate reddish-brown",
+    "kind": "modern sense"
+   },
+   {
+    "word": "besiegers",
+    "count": 1,
+    "gloss": "an enemy who lays siege to your position",
+    "kind": "modern sense"
+   },
+   {
+    "word": "blasphemy",
+    "count": 1,
+    "gloss": "blasphemous language (expressing disrespect for God or for something sacred)",
+    "kind": "modern sense"
+   },
+   {
+    "word": "bosh",
+    "count": 1,
+    "gloss": "pretentious or silly talk or writing",
+    "kind": "modern sense"
+   },
+   {
+    "word": "braids",
+    "count": 1,
+    "gloss": "a hairdo formed by braiding or twisting the hair",
+    "kind": "modern sense"
+   },
+   {
+    "word": "bravo",
+    "count": 1,
+    "gloss": "a murderer (especially one who kills a prominent political figure) who kills by a surprise attack and often is hired to do the deed",
+    "kind": "modern sense"
+   },
+   {
+    "word": "caboodle",
+    "count": 1,
+    "gloss": "any collection in its entirety",
+    "kind": "modern sense"
+   }
+  ]
+ },
+ "cast": {
+  "library": "spaCy",
+  "items": [
+   {
+    "name": "Syme",
+    "aliases": [
+     "Gabriel Syme"
+    ],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 27
+   },
+   {
+    "name": "Gregory",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 18
+   },
+   {
+    "name": "Victoria",
+    "aliases": [],
+    "label": "GPE",
+    "kind": "place",
+    "count": 9
+   },
+   {
+    "name": "Mr. Syme",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 3
+   },
+   {
+    "name": "Saffron Park",
+    "aliases": [],
+    "label": "FAC",
+    "kind": "place",
+    "count": 2
+   },
+   {
+    "name": "Mr. Lucian Gregory",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 2
+   },
+   {
+    "name": "Rosamond",
+    "aliases": [
+     "Rosamond Gregory"
+    ],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 2
+   },
+   {
+    "name": "Sloane Square",
+    "aliases": [],
+    "label": "FAC",
+    "kind": "place",
+    "count": 2
+   },
+   {
+    "name": "Baker",
+    "aliases": [
+     "Baker Street"
+    ],
+    "label": "FAC",
+    "kind": "place",
+    "count": 2
+   },
+   {
+    "name": "Bradshaw",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 2
+   },
+   {
+    "name": "Adam",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 2
+   },
+   {
+    "name": "New Jerusalem",
+    "aliases": [],
+    "label": "GPE",
+    "kind": "place",
+    "count": 2
+   },
+   {
+    "name": "London",
+    "aliases": [],
+    "label": "GPE",
+    "kind": "place",
+    "count": 1
+   },
+   {
+    "name": "Elizabethan",
+    "aliases": [],
+    "label": "GPE",
+    "kind": "place",
+    "count": 1
+   }
+  ]
+ },
+ "cores": {
+  "library": "spaCy",
+  "items": [
+   {
+    "sentence": "One comes here and talks a pack of bosh, and perhaps some sense as well, but I should think very little of a man who didn't keep something in the background of his life that was more serious than all this talking — something more serious, whether it was religion or only drink.\"\n\n\"Very well,\" said Gregory, his face darkening, \"you shall see something more serious than either drink or religion.",
+    "length": 70,
+    "subject": "Gregory, his face darkening,",
+    "verb": "said",
+    "object": null,
+    "side_clauses": 8
+   },
+   {
+    "sentence": "Across the great part of the dome they were grey, with the strangest tints of violet and mauve and an unnatural pink or pale green; but towards the west the whole grew past description, transparent and passionate, and the last red-hot plumes of it covered up the sun like something too good to be seen.",
+    "length": 56,
+    "subject": "the whole",
+    "verb": "grew",
+    "object": null,
+    "side_clauses": 3
+   },
+   {
+    "sentence": "Then after a pause he said, \"But may I ask if you have been standing out here in the dark only to resume our little argument?\"\n\n\"No,\" cried out Gregory, in a voice that rang down the street, \"I did not stand here to resume our argument, but to end it for ever.",
+    "length": 53,
+    "subject": "I",
+    "verb": "did not stand",
+    "object": null,
+    "side_clauses": 7
+   },
+   {
+    "sentence": "\"\n\nShe was looking at him from under level brows; her face was grave and open, and there had fallen upon it the shadow of that unreasoning responsibility which is at the bottom of the most frivolous woman, the maternal watch which is as old as the world.",
+    "length": 47,
+    "subject": "her face",
+    "verb": "was",
+    "object": "grave and open",
+    "side_clauses": 4
+   },
+   {
+    "sentence": "If you will take upon yourself this awful abnegations if you will consent to burden your soul with a vow that you should never make and a knowledge you should never dream about, I will promise you in return — \"\n\n\"You will promise me in return?\"",
+    "length": 45,
+    "subject": "I",
+    "verb": "will promise",
+    "object": "you",
+    "side_clauses": 6
+   }
+  ]
+ }
+}

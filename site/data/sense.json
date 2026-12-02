@@ -1,0 +1,258 @@
+{
+ "id": "sense",
+ "title": "Sense and Sensibility",
+ "author": "Jane Austen",
+ "year": 1811,
+ "excerpt": "The family of Dashwood had long been settled in Sussex. Their estate was large, and their residence was at Norland Park, in the centre of their property, where, for many generations, they had lived in so respectable a manner as to engage the general good opinion of their surrounding acquaintance. The late owner of this estate was a single man, who lived to a very advanced age, and who for many years of his life, had a constant companion and housekeeper in his sister. But her death, which happened ten years before his own, produced a great alteration in his home; for to supply her loss, he invited and received into his house the family of his nephew Mr. Henry Dashwood, the legal inheritor of the Norland estate, and the person to whom he intended to bequeath it. In the society of his nephew and niece, and their children, the old Gentleman's days were comfortably spent. His attachment to them all increased. The constant attention of Mr. and Mrs. Henry Dashwood to his wishes, which proceeded not merely from interest, but from goodness of heart, gave him every degree of solid comfort which his age could receive; and the cheerfulness of the children added a relish to his existence.\n\nBy a former marriage, Mr. Henry Dashwood had one son: by his present lady, three daughters. The son, a steady respectable young man, was amply provided for by the fortune of his mother, which had been large, and half of which devolved on him on his coming of age. By his own marriage, likewise, which happened soon afterwards, he added to his wealth. To him therefore the succession to the Norland estate was not so really important as to his sisters; for their fortune, independent of what might arise to them from their father's inheriting that property, could be but small. Their mother had nothing, and their father only seven thousand pounds in his own disposal; for the remaining moiety of his first wife's fortune was also secured to her child, and he had only a life-interest in it.",
+ "difficulty": {
+  "library": "NLTK",
+  "words": 1523,
+  "sentences": 51,
+  "syllables": 2431,
+  "avg_sentence_len": 29.9,
+  "longest_sentence": 91,
+  "modern_avg": 12,
+  "times_modern": 2.5,
+  "flesch": 41.5,
+  "grade": 14.9,
+  "band": "difficult (college level)"
+ },
+ "glossary": {
+  "library": "NLTK",
+  "items": [
+   {
+    "word": "amiable",
+    "count": 3,
+    "gloss": "disposed to please; - Hal Hinson",
+    "kind": "modern sense"
+   },
+   {
+    "word": "behaviour",
+    "count": 1,
+    "gloss": "the action or reaction of something (as a machine or substance) under specified circumstances",
+    "kind": "modern sense"
+   },
+   {
+    "word": "bequeath",
+    "count": 1,
+    "gloss": "leave or give by will after one's death",
+    "kind": "modern sense"
+   },
+   {
+    "word": "caricature",
+    "count": 1,
+    "gloss": "represent in or produce a caricature of",
+    "kind": "modern sense"
+   },
+   {
+    "word": "centre",
+    "count": 1,
+    "gloss": "a low-lying region in central France",
+    "kind": "modern sense"
+   },
+   {
+    "word": "counsellor",
+    "count": 1,
+    "gloss": "someone who has supervisory duties at a summer camp",
+    "kind": "modern sense"
+   },
+   {
+    "word": "counteract",
+    "count": 1,
+    "gloss": "act in opposition to",
+    "kind": "modern sense"
+   },
+   {
+    "word": "devolved",
+    "count": 1,
+    "gloss": "pass on or delegate to another",
+    "kind": "modern sense"
+   },
+   {
+    "word": "effectual",
+    "count": 1,
+    "gloss": "producing or capable of producing an intended result or having a striking effect; -LewisMumford",
+    "kind": "modern sense"
+   },
+   {
+    "word": "entreaty",
+    "count": 1,
+    "gloss": "earnest or urgent request",
+    "kind": "modern sense"
+   },
+   {
+    "word": "favourite",
+    "count": 1,
+    "gloss": "a competitor thought likely to win",
+    "kind": "modern sense"
+   },
+   {
+    "word": "forbearance",
+    "count": 1,
+    "gloss": "good-natured tolerance of delay or incompetence",
+    "kind": "modern sense"
+   },
+   {
+    "word": "imbibed",
+    "count": 1,
+    "gloss": "take in, also metaphorically",
+    "kind": "modern sense"
+   },
+   {
+    "word": "immoveable",
+    "count": 1,
+    "gloss": "not able or intended to be moved",
+    "kind": "modern sense"
+   },
+   {
+    "word": "imprudence",
+    "count": 1,
+    "gloss": "a lack of caution in practical affairs",
+    "kind": "modern sense"
+   }
+  ]
+ },
+ "cast": {
+  "library": "spaCy",
+  "items": [
+   {
+    "name": "Norland",
+    "aliases": [
+     "Norland Park"
+    ],
+    "label": "FAC",
+    "kind": "place",
+    "count": 4
+   },
+   {
+    "name": "Mrs. Dashwood",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 4
+   },
+   {
+    "name": "Mr. Dashwood",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 3
+   },
+   {
+    "name": "Mrs. John Dashwood",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 3
+   },
+   {
+    "name": "Mr. Henry Dashwood",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 2
+   },
+   {
+    "name": "Mr. John Dashwood",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 2
+   },
+   {
+    "name": "Marianne",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 2
+   },
+   {
+    "name": "Dashwood",
+    "aliases": [],
+    "label": "FAC",
+    "kind": "place",
+    "count": 1
+   },
+   {
+    "name": "Sussex",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 1
+   },
+   {
+    "name": "Gentleman",
+    "aliases": [],
+    "label": "ORG",
+    "kind": "group",
+    "count": 1
+   },
+   {
+    "name": "Mrs. Henry Dashwood",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 1
+   },
+   {
+    "name": "Elinor",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 1
+   },
+   {
+    "name": "Margaret",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 1
+   }
+  ]
+ },
+ "cores": {
+  "library": "spaCy",
+  "items": [
+   {
+    "sentence": "The whole was tied up for the benefit of this child, who, in occasional visits with his father and mother at Norland, had so far gained on the affections of his uncle, by such attractions as are by no means unusual in children of two or three years old; an imperfect articulation, an earnest desire of having his own way, many cunning tricks, and a great deal of noise, as to outweigh all the value of all the attention which, for years, he had received from his niece and her daughters.",
+    "length": 91,
+    "subject": "The whole an imperfect articulation, an earnest desire of …",
+    "verb": "was tied",
+    "object": null,
+    "side_clauses": 4
+   },
+   {
+    "sentence": "No one could dispute her right to come; the house was her husband's from the moment of his father's decease; but the indelicacy of her conduct was so much the greater, and to a woman in Mrs. Dashwood's situation, with only common feelings, must have been highly unpleasing; — but in HER mind there was a sense of honor so keen, a generosity so romantic, that any offence of the kind, by whomsoever given or received, was to her a source of immoveable disgust.",
+    "length": 82,
+    "subject": "the house",
+    "verb": "was",
+    "object": "her husband 's",
+    "side_clauses": 8
+   },
+   {
+    "sentence": "Mr. Dashwood had wished for it more for the sake of his wife and daughters than for himself or his son; — but to his son, and his son's son, a child of four years old, it was secured, in such a way, as to leave to himself no power of providing for those who were most dear to him, and who most needed a provision by any charge on the estate, or by any sale of its valuable woods.",
+    "length": 78,
+    "subject": "it",
+    "verb": "was secured",
+    "object": null,
+    "side_clauses": 4
+   },
+   {
+    "sentence": "So acutely did Mrs. Dashwood feel this ungracious behaviour, and so earnestly did she despise her daughter-in-law for it, that, on the arrival of the latter, she would have quitted the house for ever, had not the entreaty of her eldest girl induced her first to reflect on the propriety of going, and her own tender love for all her three children determined her afterwards to stay, and for their sakes avoid a breach with their brother.",
+    "length": 78,
+    "subject": "Mrs. Dashwood",
+    "verb": "did feel",
+    "object": "this ungracious behaviour",
+    "side_clauses": 7
+   },
+   {
+    "sentence": "Elinor, this eldest daughter, whose advice was so effectual, possessed a strength of understanding, and coolness of judgment, which qualified her, though only nineteen, to be the counsellor of her mother, and enabled her frequently to counteract, to the advantage of them all, that eagerness of mind in Mrs. Dashwood which must generally have led to imprudence.",
+    "length": 56,
+    "subject": "Elinor,",
+    "verb": "possessed",
+    "object": "a strength of understanding",
+    "side_clauses": 6
+   }
+  ]
+ }
+}

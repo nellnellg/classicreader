@@ -1,0 +1,263 @@
+{
+ "id": "moby-dick",
+ "title": "Moby Dick",
+ "author": "Herman Melville",
+ "year": 1851,
+ "excerpt": "Call me Ishmael. Some years ago — never mind how long precisely — having little or no money in my purse, and nothing particular to interest me on shore, I thought I would sail about a little and see the watery part of the world. It is a way I have of driving off the spleen and regulating the circulation. Whenever I find myself growing grim about the mouth; whenever it is a damp, drizzly November in my soul; whenever I find myself involuntarily pausing before coffin warehouses, and bringing up the rear of every funeral I meet; and especially whenever my hypos get such an upper hand of me, that it requires a strong moral principle to prevent me from deliberately stepping into the street, and methodically knocking people's hats off — then, I account it high time to get to sea as soon as I can. This is my substitute for pistol and ball. With a philosophical flourish Cato throws himself upon his sword; I quietly take to the ship. There is nothing surprising in this. If they but knew it, almost all men in their degree, some time or other, cherish very nearly the same feelings towards the ocean with me.\n\nThere now is your insular city of the Manhattoes, belted round by wharves as Indian isles by coral reefs — commerce surrounds it with her surf. Right and left, the streets take you waterward. Its extreme downtown is the battery, where that noble mole is washed by waves, and cooled by breezes, which a few hours previous were out of sight of land. Look at the crowds of water-gazers there.\n\nCircumambulate the city of a dreamy Sabbath afternoon. Go from Corlears Hook to Coenties Slip, and from thence, by Whitehall, northward. What do you see? — Posted like silent sentinels all around the town, stand thousands upon thousands of mortal men fixed in ocean reveries. Some leaning against the spiles; some seated upon the pier-heads; some looking over the bulwarks of ships from China; some high aloft in the rigging, as if striving to get a still better seaward peep. But these are all landsmen; of week days pent up in lath and plaster — tied to counters, nailed to benches, clinched to desks. How then is this? Are the green fields gone? What do they here?",
+ "difficulty": {
+  "library": "NLTK",
+  "words": 2199,
+  "sentences": 103,
+  "syllables": 3375,
+  "avg_sentence_len": 21.3,
+  "longest_sentence": 118,
+  "modern_avg": 12,
+  "times_modern": 1.8,
+  "flesch": 55.3,
+  "grade": 10.8,
+  "band": "fairly difficult"
+ },
+ "glossary": {
+  "library": "NLTK",
+  "items": [
+   {
+    "word": "whaling",
+    "count": 4,
+    "gloss": "a very large person; impressive in size or qualities",
+    "kind": "modern sense"
+   },
+   {
+    "word": "broiled",
+    "count": 3,
+    "gloss": "cook under a broiler",
+    "kind": "modern sense"
+   },
+   {
+    "word": "whale",
+    "count": 3,
+    "gloss": "a very large person; impressive in size or qualities",
+    "kind": "modern sense"
+   },
+   {
+    "word": "aloft",
+    "count": 2,
+    "gloss": "at or on or to the masthead or upper rigging of a ship",
+    "kind": "modern sense"
+   },
+   {
+    "word": "forecastle",
+    "count": 2,
+    "gloss": "living quarters consisting of a superstructure in the bow of a merchant ship where the crew is housed",
+    "kind": "modern sense"
+   },
+   {
+    "word": "hunks",
+    "count": 2,
+    "gloss": "a well-built sexually attractive man",
+    "kind": "modern sense"
+   },
+   {
+    "word": "phantom",
+    "count": 2,
+    "gloss": "a ghostly appearing figure",
+    "kind": "modern sense"
+   },
+   {
+    "word": "reveries",
+    "count": 2,
+    "gloss": "absentminded dreaming while awake",
+    "kind": "modern sense"
+   },
+   {
+    "word": "robust",
+    "count": 2,
+    "gloss": "sturdy and strong in form, constitution, or construction",
+    "kind": "modern sense"
+   },
+   {
+    "word": "schoolmaster",
+    "count": 2,
+    "gloss": "presiding officer of a school",
+    "kind": "modern sense"
+   },
+   {
+    "word": "shepherd",
+    "count": 2,
+    "gloss": "a clergyman who watches over a group of people",
+    "kind": "modern sense"
+   },
+   {
+    "word": "spar",
+    "count": 2,
+    "gloss": "any of various nonmetallic minerals (calcite or feldspar) that are light in color and transparent or translucent and cleavable",
+    "kind": "modern sense"
+   },
+   {
+    "word": "yonder",
+    "count": 2,
+    "gloss": "distant but within sight (`yon' is dialectal)",
+    "kind": "modern sense"
+   },
+   {
+    "word": "abominate",
+    "count": 1,
+    "gloss": "find repugnant",
+    "kind": "modern sense"
+   },
+   {
+    "word": "archangel",
+    "count": 1,
+    "gloss": "an angel ranked above the highest rank in the celestial hierarchy",
+    "kind": "modern sense"
+   }
+  ]
+ },
+ "cast": {
+  "library": "spaCy",
+  "items": [
+   {
+    "name": "Fates",
+    "aliases": [],
+    "label": "GPE",
+    "kind": "place",
+    "count": 2
+   },
+   {
+    "name": "Cato",
+    "aliases": [],
+    "label": "ORG",
+    "kind": "group",
+    "count": 1
+   },
+   {
+    "name": "Sabbath",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 1
+   },
+   {
+    "name": "China",
+    "aliases": [],
+    "label": "GPE",
+    "kind": "place",
+    "count": 1
+   },
+   {
+    "name": "Prairies",
+    "aliases": [],
+    "label": "FAC",
+    "kind": "place",
+    "count": 1
+   },
+   {
+    "name": "Niagara",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 1
+   },
+   {
+    "name": "Tennessee",
+    "aliases": [],
+    "label": "GPE",
+    "kind": "place",
+    "count": 1
+   },
+   {
+    "name": "Rockaway Beach",
+    "aliases": [],
+    "label": "FAC",
+    "kind": "place",
+    "count": 1
+   },
+   {
+    "name": "Persians",
+    "aliases": [],
+    "label": "NORP",
+    "kind": "people",
+    "count": 1
+   },
+   {
+    "name": "Jove",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 1
+   },
+   {
+    "name": "Narcissus",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 1
+   },
+   {
+    "name": "Cook",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 1
+   },
+   {
+    "name": "Egyptians",
+    "aliases": [],
+    "label": "NORP",
+    "kind": "people",
+    "count": 1
+   },
+   {
+    "name": "Van Rensselaers",
+    "aliases": [],
+    "label": "ORG",
+    "kind": "group",
+    "count": 1
+   }
+  ]
+ },
+ "cores": {
+  "library": "spaCy",
+  "items": [
+   {
+    "sentence": "\"\n\nThough I cannot tell why it was exactly that those stage managers, the Fates, put me down for this shabby part of a whaling voyage, when others were set down for magnificent parts in high tragedies, and short and easy parts in genteel comedies, and jolly parts in farces — though I cannot tell why this was exactly; yet, now that I recall all the circumstances, I think I can see a little into the springs and motives which being cunningly presented to me under various disguises, induced me to set about performing the part I did, besides cajoling me into the delusion that it was a choice resulting from my own unbiased freewill and discriminating judgment.",
+    "length": 118,
+    "subject": null,
+    "verb": "induced",
+    "object": "me",
+    "side_clauses": 14
+   },
+   {
+    "sentence": "Whenever I find myself growing grim about the mouth; whenever it is a damp, drizzly November in my soul; whenever I find myself involuntarily pausing before coffin warehouses, and bringing up the rear of every funeral I meet; and especially whenever my hypos get such an upper hand of me, that it requires a strong moral principle to prevent me from deliberately stepping into the street, and methodically knocking people's hats off — then, I account it high time to get to sea as soon as I can.",
+    "length": 87,
+    "subject": "I",
+    "verb": "account",
+    "object": "it",
+    "side_clauses": 13
+   },
+   {
+    "sentence": "Well, then, however the old sea-captains may order me about — however they may thump and punch me about, I have the satisfaction of knowing that it is all right; that everybody else is one way or other served in much the same way — either in a physical or metaphysical point of view, that is; and so the universal thump is passed round, and all hands should rub each other's shoulder-blades, and be content.",
+    "length": 75,
+    "subject": "everybody else",
+    "verb": "is",
+    "object": "one way or",
+    "side_clauses": 9
+   },
+   {
+    "sentence": "But wherefore it was that after having repeatedly smelt the sea as a merchant sailor, I should now take it into my head to go on a whaling voyage; this the invisible police officer of the Fates, who has the constant surveillance of me, and secretly dogs me, and influences me in some unaccountable way — he can better answer than any one else.",
+    "length": 63,
+    "subject": "he",
+    "verb": "can answer",
+    "object": null,
+    "side_clauses": 6
+   },
+   {
+    "sentence": "By reason of these things, then, the whaling voyage was welcome; the great flood-gates of the wonder-world swung open, and in the wild conceits that swayed me to my purpose, two and two there floated into my inmost soul, endless processions of the whale, and, mid most of them all, one grand hooded phantom, like a snow hill in the air.",
+    "length": 63,
+    "subject": "the great flood - gates of the wonder - world …",
+    "verb": "floated",
+    "object": null,
+    "side_clauses": 2
+   }
+  ]
+ }
+}

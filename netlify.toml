@@ -1,0 +1,13 @@
+# Python runs only during the build. Netlify installs requirements.txt first,
+# then this command writes site/data/*.json. The published site is static.
+[build]
+  command = "python pipeline/build.py && python -m pytest -q"
+  publish = "site"
+
+[build.environment]
+  PYTHON_VERSION = "3.12"
+
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClassicReader</title>
+<meta name="description" content="Read hard classic novels the way an expert reader does. Built with NLTK and spaCy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">ClassicReader</p>
+    <h1>Read old books the way an expert reader does.</h1>
+    <p class="lede">Classic novels are hard for real reasons: longer sentences, older words, and a big cast with formal names. Pick a book and ClassicReader does four things expert readers do in their heads, so you can keep reading.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav id="books" class="books" aria-label="Choose a book"></nav>
+
+  <section id="reader" class="reader" hidden>
+    <div class="page">
+      <p class="book-meta" id="meta"></p>
+      <h2 id="title"></h2>
+      <p class="hint">Opening of chapter 1. <span class="key nm">Names</span> come from the spaCy cast list. <span class="key gl">Underlined words</span> are in the NLTK glossary; tap one for a short meaning.</p>
+      <article id="excerpt" class="excerpt"></article>
+    </div>
+
+    <div class="panels">
+      <section class="panel" id="p-difficulty">
+        <header><h3><span class="num">1</span> Know what you're in for</h3><span class="badge" data-lib></span></header>
+        <div class="body"></div>
+        <p class="how">NLTK split the chapter into sentences (Punkt), counted syllables (SyllableTokenizer), and ran the Flesch formula.</p>
+      </section>
+
+      <section class="panel" id="p-cast">
+        <header><h3><span class="num">2</span> Who's who</h3><span class="badge" data-lib></span></header>
+        <div class="body"></div>
+        <p class="how">spaCy's trained model found the names, plus our rules for titles like Mr. and Lady. Names of the same person are grouped. The model learned on modern news, so some guesses are off.</p>
+      </section>
+
+      <section class="panel" id="p-cores">
+        <header><h3><span class="num">3</span> Find the core of long sentences</h3><span class="badge" data-lib></span></header>
+        <div class="body"></div>
+        <p class="how">spaCy parsed each sentence into a grammar tree. The core is the main verb (the root), who does it, and what it lands on. Side clauses are the extra pieces hung on it.</p>
+      </section>
+
+      <section class="panel" id="p-glossary">
+        <header><h3><span class="num">4</span> Don't stop on every odd word</h3><span class="badge" data-lib></span></header>
+        <div class="body"></div>
+        <p class="how">NLTK compared each word with the 15,000 most common words in the Brown corpus of modern English. Meanings come from WordNet, a modern dictionary, so the author may have meant something older.</p>
+      </section>
+    </div>
+  </section>
+
+  <section class="live" id="live">
+    <h2>Try your own page</h2>
+    <p>Paste a paragraph from any book. NLTK runs right here in your browser (through Pyodide), no server involved. spaCy is too big to run in a browser, so this box does the two NLTK moves.</p>
+    <textarea id="paste" rows="7" placeholder="Paste a paragraph here"></textarea>
+    <div class="live-row">
+      <button id="run" type="button">Check it with NLTK</button>
+      <span id="status" class="status" role="status"></span>
+    </div>
+    <div id="live-out" class="live-out"></div>
+  </section>
+
+  <section class="about">
+    <h2>How this was built</h2>
+    <p>A team of AI agents built ClassicReader: an orchestrator, an NLTK expert, a spaCy expert, a reading coach, a frontend builder, a Netlify engineer, a QA tester and a meta agent that improves the team. Each one read its own notes from the official docs before working. NLTK and spaCy run once while Netlify builds the site, and the results are saved as plain files, so the page loads fast.</p>
+    <p>Why these four moves: expert readers track the cast, find the main clause, skip most unfamiliar words, and size up a page before diving in. Novel sentences really were longer: about 18.5 words around 1830 against about 12 today.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Texts are public domain, from Project Gutenberg via the NLTK Gutenberg corpus. <a href="https://github.com/nellnellg/classicreader">Source code, research and agent team on GitHub</a>.</p>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

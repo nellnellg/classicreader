@@ -1,0 +1,272 @@
+{
+ "id": "persuasion",
+ "title": "Persuasion",
+ "author": "Jane Austen",
+ "year": 1817,
+ "excerpt": "Sir Walter Elliot, of Kellynch Hall, in Somersetshire, was a man who, for his own amusement, never took up any book but the Baronetage; there he found occupation for an idle hour, and consolation in a distressed one; there his faculties were roused into admiration and respect, by contemplating the limited remnant of the earliest patents; there any unwelcome sensations, arising from domestic affairs changed naturally into pity and contempt as he turned over the almost endless creations of the last century; and there, if every other leaf were powerless, he could read his own history with an interest which never failed. This was the page at which the favourite volume always opened:\n\n\"ELLIOT OF KELLYNCH HALL.\n\n\"Walter Elliot, born March 1, 1760, married, July 15, 1784, Elizabeth, daughter of James Stevenson, Esq. of South Park, in the county of Gloucester, by which lady (who died 1800) he has issue Elizabeth, born June 1, 1785; Anne, born August 9, 1787; a still-born son, November 5, 1789; Mary, born November 20, 1791.\"\n\nPrecisely such had the paragraph originally stood from the printer's hands; but Sir Walter had improved it by adding, for the information of himself and his family, these words, after the date of Mary's birth — \"Married, December 16, 1810, Charles, son and heir of Charles Musgrove, Esq. of Uppercross, in the county of Somerset,\" and by inserting most accurately the day of the month on which he had lost his wife.\n\nThen followed the history and rise of the ancient and respectable family, in the usual terms; how it had been first settled in Cheshire; how mentioned in Dugdale, serving the office of high sheriff, representing a borough in three successive parliaments, exertions of loyalty, and dignity of baronet, in the first year of Charles II, with all the Marys and Elizabeths they had married; forming altogether two handsome duodecimo pages, and concluding with the arms and motto: — \"Principal seat, Kellynch Hall, in the county of Somerset,\" and Sir Walter's handwriting again in this finale: —",
+ "difficulty": {
+  "library": "NLTK",
+  "words": 2580,
+  "sentences": 74,
+  "syllables": 4199,
+  "avg_sentence_len": 34.9,
+  "longest_sentence": 106,
+  "modern_avg": 12,
+  "times_modern": 2.9,
+  "flesch": 33.8,
+  "grade": 17.2,
+  "band": "difficult (college level)"
+ },
+ "glossary": {
+  "library": "NLTK",
+  "items": [
+   {
+    "word": "baronet",
+    "count": 3,
+    "gloss": "a member of the British order of honor; ranks below a baron but above a knight",
+    "kind": "modern sense"
+   },
+   {
+    "word": "favourite",
+    "count": 3,
+    "gloss": "a competitor thought likely to win",
+    "kind": "modern sense"
+   },
+   {
+    "word": "disgrace",
+    "count": 2,
+    "gloss": "a state of dishonor",
+    "kind": "modern sense"
+   },
+   {
+    "word": "honours",
+    "count": 2,
+    "gloss": "a university degree with honors",
+    "kind": "modern sense"
+   },
+   {
+    "word": "neighbourhood",
+    "count": 2,
+    "gloss": "a surrounding or nearby region",
+    "kind": "modern sense"
+   },
+   {
+    "word": "presumptive",
+    "count": 2,
+    "gloss": "having a reasonable basis for belief or acceptance",
+    "kind": "modern sense"
+   },
+   {
+    "word": "remembrance",
+    "count": 2,
+    "gloss": "the ability to recall past occurrences",
+    "kind": "modern sense"
+   },
+   {
+    "word": "retrench",
+    "count": 2,
+    "gloss": "tighten one's belt; use resources carefully",
+    "kind": "modern sense"
+   },
+   {
+    "word": "shewn",
+    "count": 2,
+    "gloss": "old spelling of “shown”",
+    "kind": "old spelling"
+   },
+   {
+    "word": "accustomary",
+    "count": 1,
+    "gloss": null,
+    "kind": "not in dictionary"
+   },
+   {
+    "word": "alloy",
+    "count": 1,
+    "gloss": "a mixture containing two or more metallic elements or metallic and nonmetallic elements usually fused together or dissolving into each other when molten",
+    "kind": "modern sense"
+   },
+   {
+    "word": "amiable",
+    "count": 1,
+    "gloss": "disposed to please; - Hal Hinson",
+    "kind": "modern sense"
+   },
+   {
+    "word": "amidst",
+    "count": 1,
+    "gloss": null,
+    "kind": "not in dictionary"
+   },
+   {
+    "word": "ardour",
+    "count": 1,
+    "gloss": "a feeling of strong eagerness (usually in favor of a person or cause)",
+    "kind": "modern sense"
+   },
+   {
+    "word": "averted",
+    "count": 1,
+    "gloss": "prevent the occurrence of; prevent from happening",
+    "kind": "modern sense"
+   }
+  ]
+ },
+ "cast": {
+  "library": "spaCy",
+  "items": [
+   {
+    "name": "Sir Walter",
+    "aliases": [
+     "Sir Walter Elliot",
+     "Walter Elliot"
+    ],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 19
+   },
+   {
+    "name": "Elizabeth",
+    "aliases": [
+     "Elizabeth Elliot"
+    ],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 14
+   },
+   {
+    "name": "Kellynch Hall",
+    "aliases": [
+     "Kellynch"
+    ],
+    "label": "FAC",
+    "kind": "place",
+    "count": 7
+   },
+   {
+    "name": "Lady Elliot",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 6
+   },
+   {
+    "name": "Lady Russell",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 6
+   },
+   {
+    "name": "Anne",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 5
+   },
+   {
+    "name": "Mary",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 5
+   },
+   {
+    "name": "Mr. Elliot",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 3
+   },
+   {
+    "name": "Baronetage",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 2
+   },
+   {
+    "name": "Charles Musgrove",
+    "aliases": [
+     "Mrs. Charles Musgrove"
+    ],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 2
+   },
+   {
+    "name": "Somerset",
+    "aliases": [],
+    "label": "GPE",
+    "kind": "place",
+    "count": 2
+   },
+   {
+    "name": "William Walter Elliot",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 2
+   },
+   {
+    "name": "London",
+    "aliases": [],
+    "label": "GPE",
+    "kind": "place",
+    "count": 2
+   },
+   {
+    "name": "Mr. Shepherd",
+    "aliases": [],
+    "label": "PERSON",
+    "kind": "person",
+    "count": 2
+   }
+  ]
+ },
+ "cores": {
+  "library": "spaCy",
+  "items": [
+   {
+    "sentence": "Then followed the history and rise of the ancient and respectable family, in the usual terms; how it had been first settled in Cheshire; how mentioned in Dugdale, serving the office of high sheriff, representing a borough in three successive parliaments, exertions of loyalty, and dignity of baronet, in the first year of Charles II, with all the Marys and Elizabeths they had married; forming altogether two handsome duodecimo pages, and concluding with the arms and motto: — \"Principal seat, Kellynch Hall, in the county of Somerset,\" and Sir Walter's handwriting again in this finale: —\n\n\"Heir presumptive, William Walter Elliot, Esq., great grandson of the second Sir Walter.\"",
+    "length": 107,
+    "subject": "it",
+    "verb": "had been settled",
+    "object": null,
+    "side_clauses": 7
+   },
+   {
+    "sentence": "Sir Walter Elliot, of Kellynch Hall, in Somersetshire, was a man who, for his own amusement, never took up any book but the Baronetage; there he found occupation for an idle hour, and consolation in a distressed one; there his faculties were roused into admiration and respect, by contemplating the limited remnant of the earliest patents; there any unwelcome sensations, arising from domestic affairs changed naturally into pity and contempt as he turned over the almost endless creations of the last century; and there, if every other leaf were powerless, he could read his own history with an interest which never failed.",
+    "length": 102,
+    "subject": "there any unwelcome sensations, arising from domestic affairs",
+    "verb": "changed",
+    "object": null,
+    "side_clauses": 9
+   },
+   {
+    "sentence": "It was so with Elizabeth, still the same handsome Miss Elliot that she had begun to be thirteen years ago, and Sir Walter might be excused, therefore, in forgetting her age, or, at least, be deemed only half a fool, for thinking himself and Elizabeth as blooming as ever, amidst the wreck of the good looks of everybody else; for he could plainly see how old all the rest of his family and acquaintance were growing.",
+    "length": 76,
+    "subject": "It",
+    "verb": "was",
+    "object": null,
+    "side_clauses": 6
+   },
+   {
+    "sentence": "He had not been known to them as a boy; but soon after Lady Elliot's death, Sir Walter had sought the acquaintance, and though his overtures had not been met with any warmth, he had persevered in seeking it, making allowance for the modest drawing-back of youth; and, in one of their spring excursions to London, when Elizabeth was in her first bloom, Mr Elliot had been forced into the introduction.",
+    "length": 72,
+    "subject": "He",
+    "verb": "had not been known",
+    "object": null,
+    "side_clauses": 6
+   },
+   {
+    "sentence": "The disgrace of his first marriage might, perhaps, as there was no reason to suppose it perpetuated by offspring, have been got over, had he not done worse; but he had, as by the accustomary intervention of kind friends, they had been informed, spoken most disrespectfully of them all, most slightingly and contemptuously of the very blood he belonged to, and the honours which were hereafter to be his own.",
+    "length": 70,
+    "subject": "he",
+    "verb": "had not done",
+    "object": null,
+    "side_clauses": 10
+   }
+  ]
+ }
+}
