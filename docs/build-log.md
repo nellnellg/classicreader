@@ -30,3 +30,13 @@ Nelson asked for the feel of reading off paper with a pencil in hand. The readin
 * Margin notes: names (spaCy) boxed in blue, rare words (NLTK) circled in red with the meaning beside the paragraph, and who / did / what for every sentence of 25+ words (spaCy).
 * Pencil tray: yellow highlighter, red, blue, green and graphite pencils, plus an eraser, to draw on the page.
 * The spacy-expert added `pages` to the JSON: the whole chapter split into sentences, with a core for long ones.
+
+## Book page (Dec 1)
+
+Nelson wanted to see the book page he is reading. The frontend-builder replaced the scrolling text with a printed page you turn:
+
+* Fixed-size page with stacked page edges, a running head (author, title), CHAPTER I on the first page, justified text with indents and hyphenation, and a page number.
+* The chapter is poured into pages in the browser, and a long sentence breaks across pages at the last word that fits, like a printed book.
+* The margin notes column on the right shows only the notes for the page you are on.
+* The pacer turns the page by itself when the next sentence is on the next page. Left and right arrows turn pages.
+* Pencil marks are kept per page.

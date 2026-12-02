@@ -1,4 +1,5 @@
-// ClassicReader front end: paper, a pencil pacer, margin notes and pencils to draw with.
+// ClassicReader front end: a printed book page you turn, a pencil pacer,
+// margin notes for the page, and pencils to draw with.
 // Owner: frontend-builder. Data shape: .claude/skills/nlp-pipeline/SKILL.md
 "use strict";
 
@@ -8,6 +9,7 @@ const $$ = (sel) => [...document.querySelectorAll(sel)];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const lib = (name) => `<span class="lib ${esc(name)}">${esc(name)}</span>`;
+const ROMAN = ["", "I", "II", "III"];
 
 async function getJSON(path) {
   const r = await fetch(path);
@@ -15,7 +17,17 @@ async function getJSON(path) {
   return r.json();
 }
 
-const state = { book: null, sentences: [], current: 0, focus: true };
+const state = {
+  book: null,
+  sentHTML: [],   // marked-up html per sentence
+  notesHTML: [],  // margin notes per sentence
+  paraOf: [],     // paragraph index per sentence
+  pages: [],      // [{ blocks: [{ para, cont, sents: [idx] }], first, last }]
+  pageOf: [],     // page index per sentence
+  page: 0,
+  current: 0,
+  focus: true,
+};
 
 // ---------- books ----------
 async function init() {
@@ -37,30 +49,35 @@ async function showBook(id) {
   state.book = d;
   history.replaceState(null, "", "#" + id);
   $("#facts").innerHTML = factsHTML(d);
-  renderText(d);
+  $("#run-l").textContent = d.author;
+  $("#run-r").textContent = d.title;
+  prepare(d);
+  await document.fonts.ready;
   ink.reset();
-  setCurrent(0, false);
+  paginate();
+  state.current = 0;
+  showPage(0);
+  setCurrent(0);
 }
 
 // ---------- the numbers, as labeled rows ----------
 function factsHTML(d) {
   const x = d.difficulty;
   const verdict = x.times_modern >= 1.3
-    ? `Sentences run about ${x.times_modern}× as long as a modern novel. That is the era, not you. The pacer below helps.`
+    ? `Sentences run about ${x.times_modern}× as long as a modern novel. That is the era, not you. The pencil pacer helps.`
     : `Sentence length is close to a modern novel. Watch the words and names instead.`;
   const names = d.cast.items.slice(0, 10).map((c) => `<span><span class="box">${esc(c.name)}</span> <span class="mute">${esc(c.kind)}</span></span>`).join("");
-  const longs = d.cores.items.length;
   return `
   <div class="row"><div class="row-label">BOOK</div><div class="row-body"><span class="big">${esc(d.title)}</span><br><span class="mute">${esc(d.author)}, ${d.year} · chapter 1 · ${x.words.toLocaleString()} words</span></div></div>
   <div class="row"><div class="row-label">HOW HARD ${lib(x.library)}</div><div class="row-body"><span class="big">${x.flesch}</span> <span class="mute">Flesch reading ease (0 hard, 100 easy): ${esc(x.band)} · US grade ${x.grade}</span></div></div>
   <div class="row"><div class="row-label">SENTENCES ${lib(x.library)}</div><div class="row-body"><span class="big">${x.avg_sentence_len}</span> <span class="mute">words on average vs ${x.modern_avg} in a modern novel · longest ${x.longest_sentence}</span><br>${verdict}</div></div>
   <div class="row"><div class="row-label">WHO'S WHO ${lib(d.cast.library)}</div><div class="row-body cast-inline">${names}<br><span class="mute">Boxed in blue on the page. Names of one person are grouped.</span></div></div>
   <div class="row"><div class="row-label">ODD WORDS ${lib(d.glossary.library)}</div><div class="row-body">${d.glossary.items.length} words rare in modern English, <span class="gl">circled</span> in red, meaning in the margin.</div></div>
-  <div class="row"><div class="row-label">LONG ONES ${lib(d.pages.library)}</div><div class="row-body">The pacer writes who / did / what in the margin when it reaches a sentence of 25+ words. ${longs ? `The longest here is ${d.cores.items[0].length} words.` : ""}</div></div>`;
+  <div class="row"><div class="row-label">LONG ONES ${lib(d.pages.library)}</div><div class="row-body">For every sentence of 25+ words the margin shows its core: who / did / what.${d.cores.items.length ? ` The longest here is ${d.cores.items[0].length} words.` : ""}</div></div>`;
 }
 
-// ---------- the text with margin notes ----------
-function renderText(d) {
+// ---------- mark up every sentence and write its notes ----------
+function prepare(d) {
   const nameOf = new Map();
   d.cast.items.forEach((c) => [c.name, ...c.aliases].forEach((n) => nameOf.set(n, c)));
   const gloss = new Map(d.glossary.items.map((g) => [g.word, g]));
@@ -68,42 +85,38 @@ function renderText(d) {
   const nameRe = names.length ? new RegExp(`\\b(${names.join("|")})\\b`, "g") : null;
   const seenName = new Set();
   const seenWord = new Set();
-  state.sentences = [];
-  let i = 0;
-  const html = d.pages.paragraphs.map((para) => {
+  state.sentHTML = []; state.notesHTML = []; state.paraOf = [];
+  d.pages.paragraphs.forEach((para, p) => para.forEach((s) => {
+    const idx = state.sentHTML.length;
     const notes = [];
-    const body = para.map((s) => {
-      const idx = i++;
-      state.sentences.push(s);
-      const marked = markSentence(s.text, nameRe, gloss, (name) => {
-        const c = nameOf.get(name);
-        if (c && !seenName.has(c.name)) {
-          seenName.add(c.name);
-          const also = c.aliases.length ? ` <span class="mute">(also ${c.aliases.map(esc).join(", ")})</span>` : "";
-          notes.push(`<p class="note" data-s="${idx}"><span class="w-blue"><b>${esc(c.name)}</b></span> ${esc(c.kind)}${also}${lib("spaCy")}</p>`);
-        }
-      }, (word) => {
-        const g = gloss.get(word);
-        if (g && !seenWord.has(word)) {
-          seenWord.add(word);
-          const meaning = g.gloss ? esc(g.gloss) : "not in the dictionary, probably an old or rare form";
-          const tag = g.kind === "modern sense" ? ' <span class="mute">(modern meaning)</span>' : "";
-          notes.push(`<p class="note" data-s="${idx}"><span class="w-red"><b>${esc(word)}</b></span> = ${meaning}${tag}${lib("NLTK")}</p>`);
-        }
-      });
-      if (s.core) {
-        const c = s.core;
-        notes.push(`<p class="note core" data-s="${idx}"><span class="mute">${c.length} words, the core is:</span>${lib("spaCy")}<br>
-          <span class="k">WHO</span> <b>${esc(c.subject || "(implied)")}</b><br>
-          <span class="k">DID</span> <b>${esc(c.verb)}</b><br>
-          ${c.object ? `<span class="k">WHAT</span> <b>${esc(c.object)}</b><br>` : ""}
-          <span class="mute">+ ${c.side_clauses} side clause${c.side_clauses === 1 ? "" : "s"} hung on it</span></p>`);
+    const html = markSentence(s.text, nameRe, gloss, (name) => {
+      const c = nameOf.get(name);
+      if (c && !seenName.has(c.name)) {
+        seenName.add(c.name);
+        const also = c.aliases.length ? ` <span class="mute">(also ${c.aliases.map(esc).join(", ")})</span>` : "";
+        notes.push(`<span class="w-blue"><b>${esc(c.name)}</b></span> ${esc(c.kind)}${also}${lib("spaCy")}`);
       }
-      return `<span class="s" data-s="${idx}">${marked}</span>`;
-    }).join("");
-    return `<div class="para"><p>${body}</p><aside class="margin">${notes.join("")}</aside></div>`;
-  }).join("");
-  $("#text").innerHTML = html;
+    }, (word) => {
+      const g = gloss.get(word);
+      if (g && !seenWord.has(word)) {
+        seenWord.add(word);
+        const meaning = g.gloss ? esc(g.gloss) : "not in the dictionary, probably an old or rare form";
+        const tag = g.kind === "modern sense" ? ' <span class="mute">(modern meaning)</span>' : "";
+        notes.push(`<span class="w-red"><b>${esc(word)}</b></span> = ${meaning}${tag}${lib("NLTK")}`);
+      }
+    });
+    if (s.core) {
+      const c = s.core;
+      notes.push(`<span class="mute">${c.length}-word sentence. The core:</span>${lib("spaCy")}<br>
+        <span class="k">WHO</span> <b>${esc(c.subject || "(implied)")}</b><br>
+        <span class="k">DID</span> <b>${esc(c.verb)}</b><br>
+        ${c.object ? `<span class="k">WHAT</span> <b>${esc(c.object)}</b><br>` : ""}
+        <span class="mute">+ ${c.side_clauses} side clause${c.side_clauses === 1 ? "" : "s"} hung on it</span>`);
+    }
+    state.sentHTML.push(html);
+    state.notesHTML.push(notes);
+    state.paraOf.push(p);
+  }));
 }
 
 function markSentence(text, nameRe, gloss, onName, onWord) {
@@ -120,26 +133,156 @@ function markSentence(text, nameRe, gloss, onName, onWord) {
   }).join("");
 }
 
-// ---------- pencil pacer ----------
-function setCurrent(i, scroll = true) {
-  const n = state.sentences.length;
-  state.current = Math.max(0, Math.min(n - 1, i));
-  $$(".s.on, .note.on, .para.here").forEach((el) => el.classList.remove("on", "here"));
-  const el = document.querySelector(`.s[data-s="${state.current}"]`);
-  if (el) { el.classList.add("on"); el.closest(".para").classList.add("here"); }
-  $$(`.note[data-s="${state.current}"]`).forEach((nt) => nt.classList.add("on"));
-  $("#progress").textContent = `sentence ${state.current + 1} of ${n}`;
-  if (scroll && el && state.focus) el.scrollIntoView({ behavior: "smooth", block: "center" });
+// ---------- pagination: pour sentences into fixed-size pages ----------
+function pageHeight() {
+  const w = $("#page").getBoundingClientRect().width;
+  return Math.round(Math.min(Math.max(w * 1.42, 520), window.innerHeight * 0.86 + 120));
 }
 
-$("#text").addEventListener("click", (e) => {
+function blocksHTML(blocks, withHeading) {
+  const head = withHeading ? `<h2>CHAPTER ${ROMAN[1]}</h2>` : "";
+  return head + blocks.map((b) => `<p class="${b.cont ? "cont" : ""}">${b.sents.map((pc) => `<span class="s" data-s="${pc.i}">${pc.html}</span>`).join("")}</p>`).join("");
+}
+
+// Places where a sentence may break across pages: spaces outside any tag or name/word mark.
+function breakPoints(html) {
+  const out = [];
+  let depth = 0;
+  let inTag = false;
+  for (let k = 0; k < html.length; k++) {
+    const c = html[k];
+    if (c === "<") { inTag = true; depth += html[k + 1] === "/" ? -1 : 1; continue; }
+    if (c === ">") { inTag = false; continue; }
+    if (!inTag && depth === 0 && c === " ") out.push(k);
+  }
+  return out;
+}
+
+function paginate() {
+  const page = $("#page");
+  page.style.setProperty("--page-h", pageHeight() + "px");
+  const body = $("#page-body");
+  const room = body.clientHeight - 6;
+  const pages = [];
+  let blocks = [];
+  let first = true;
+  const top = () => body.getBoundingClientRect().top;
+  const fits = () => {
+    body.innerHTML = blocksHTML(blocks, first);
+    const last = body.lastElementChild;
+    return !last || last.getBoundingClientRect().bottom - top() <= room;
+  };
+  const add = (p, piece, cont) => {
+    const last = blocks[blocks.length - 1];
+    if (!last || last.para !== p) blocks.push({ para: p, cont, sents: [piece] });
+    else last.sents.push(piece);
+  };
+  const undo = () => {
+    const last = blocks[blocks.length - 1];
+    last.sents.pop();
+    if (!last.sents.length) blocks.pop();
+  };
+  const newPage = () => { pages.push({ blocks, first }); first = false; blocks = []; };
+  const n = state.sentHTML.length;
+  for (let i = 0; i < n; i++) {
+    const p = state.paraOf[i];
+    let html = state.sentHTML[i];
+    let cont = false;
+    for (;;) {
+      add(p, { i, html }, cont);
+      if (fits()) break;
+      undo();
+      // Break the sentence at the last word that still fits, like a printed book.
+      const pts = breakPoints(html);
+      let lo = 0, hi = pts.length - 1, best = -1;
+      while (lo <= hi) {
+        const mid = (lo + hi) >> 1;
+        add(p, { i, html: html.slice(0, pts[mid]) }, cont);
+        const ok = fits();
+        undo();
+        if (ok) { best = mid; lo = mid + 1; } else hi = mid - 1;
+      }
+      if (best >= 2) {
+        add(p, { i, html: html.slice(0, pts[best]) }, cont);
+        html = html.slice(pts[best] + 1);
+      } else if (!blocks.length) {
+        add(p, { i, html }, cont); // nothing fits on an empty page; place it anyway
+        break;
+      }
+      newPage();
+      cont = true;
+    }
+  }
+  if (blocks.length) pages.push({ blocks, first });
+  state.pages = pages;
+  state.pageOf = [];
+  pages.forEach((pg, k) => pg.blocks.forEach((b) => b.sents.forEach((pc) => {
+    if (state.pageOf[pc.i] === undefined) state.pageOf[pc.i] = k;
+  })));
+}
+
+function showPage(k, dir = 0) {
+  k = Math.max(0, Math.min(state.pages.length - 1, k));
+  state.page = k;
+  const pg = state.pages[k];
+  $("#page-body").innerHTML = blocksHTML(pg.blocks, pg.first);
+  $("#folio").textContent = k + 1;
+  $("#prev").disabled = k === 0;
+  $("#next").disabled = k === state.pages.length - 1;
+  const starts = pg.blocks.flatMap((b) => b.sents).map((pc) => pc.i).filter((i) => state.pageOf[i] === k);
+  const notes = [...new Set(starts)].flatMap((i) => state.notesHTML[i].map((h) => `<p class="note" data-s="${i}">${h}</p>`));
+  $("#notes").innerHTML = notes.join("") || '<p class="empty">Nothing tricky on this page. Keep reading.</p>';
+  if (dir) {
+    const el = $("#page");
+    el.classList.remove("turning", "back");
+    void el.offsetWidth;
+    el.classList.add("turning");
+    if (dir < 0) el.classList.add("back");
+  }
+  ink.show(k);
+  highlight();
+}
+
+// ---------- pencil pacer ----------
+function setCurrent(i) {
+  const n = state.sentHTML.length;
+  state.current = Math.max(0, Math.min(n - 1, i));
+  const target = state.pageOf[state.current];
+  if (target !== state.page) showPage(target, target > state.page ? 1 : -1);
+  else highlight();
+}
+
+function highlight() {
+  $$(".s.on, .note.on").forEach((el) => el.classList.remove("on"));
+  $$(`#page-body .s[data-s="${state.current}"]`).forEach((el) => el.classList.add("on"));
+  const on = $$(`.note[data-s="${state.current}"]`);
+  on.forEach((nt) => nt.classList.add("on"));
+  if (on[0] && state.focus) on[0].scrollIntoView({ block: "nearest", behavior: "smooth" });
+  $("#progress").innerHTML = `page ${state.page + 1} of ${state.pages.length}<br><span>sentence ${state.current + 1} of ${state.sentHTML.length}</span>`;
+}
+
+function turn(dir) {
+  const k = state.page + dir;
+  if (k < 0 || k >= state.pages.length) return;
+  showPage(k, dir);
+  const firstSent = state.pages[k].blocks.flatMap((b) => b.sents).map((pc) => pc.i).find((i) => state.pageOf[i] === k) ?? state.pages[k].blocks[0].sents[0].i;
+  state.current = firstSent;
+  highlight();
+}
+
+$("#page-body").addEventListener("click", (e) => {
   if (ink.tool !== "read") return;
   const s = e.target.closest(".s");
-  if (s) setCurrent(+s.dataset.s, false);
+  if (s) setCurrent(+s.dataset.s);
 });
+$("#prev").addEventListener("click", () => turn(-1));
+$("#next").addEventListener("click", () => turn(1));
 
 document.addEventListener("keydown", (e) => {
-  if (!state.focus || e.target.closest("textarea, input, button")) return;
+  if (e.target.closest("textarea, input")) return;
+  if (["ArrowLeft"].includes(e.key)) { e.preventDefault(); turn(-1); return; }
+  if (["ArrowRight"].includes(e.key)) { e.preventDefault(); turn(1); return; }
+  if (!state.focus || e.target.closest("button")) return;
   if ([" ", "ArrowDown", "j"].includes(e.key)) { e.preventDefault(); setCurrent(state.current + 1); }
   if (["ArrowUp", "k"].includes(e.key)) { e.preventDefault(); setCurrent(state.current - 1); }
 });
@@ -148,10 +291,24 @@ $("#focus").addEventListener("click", () => {
   state.focus = !state.focus;
   $("#focus").setAttribute("aria-pressed", String(state.focus));
   $("#focus").textContent = `Pencil pacer: ${state.focus ? "on" : "off"}`;
-  $("#reading").classList.toggle("focus", state.focus);
+  $("#page").classList.toggle("focus", state.focus);
 });
 
-// ---------- pencils: draw on the page ----------
+let resizeTimer;
+let lastWidth = 0;
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    const w = $("#page").getBoundingClientRect().width;
+    if (!state.book || Math.abs(w - lastWidth) < 2) return;
+    lastWidth = w;
+    ink.reset();
+    paginate();
+    showPage(state.pageOf[state.current]);
+  }, 200);
+});
+
+// ---------- pencils: draw on the page (marks are kept per page) ----------
 const ink = (() => {
   const canvas = $("#ink");
   const ctx = canvas.getContext("2d");
@@ -162,9 +319,11 @@ const ink = (() => {
     green: { color: "#4caf6a", width: 2.2, alpha: 0.9 },
     graphite: { color: "#2a2a2a", width: 1.6, alpha: 0.75 },
   };
-  let strokes = [];
+  const byPage = new Map();
+  let page = 0;
   let live = null;
   const api = { tool: "read" };
+  const strokes = () => { if (!byPage.has(page)) byPage.set(page, []); return byPage.get(page); };
 
   function size() {
     const r = canvas.getBoundingClientRect();
@@ -190,14 +349,14 @@ const ink = (() => {
   }
   function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    strokes.forEach(drawStroke);
-    if (live) drawStroke(live);
+    strokes().forEach(drawStroke);
+    if (live && !live.erasing) drawStroke(live);
   }
   const at = (e) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   function erase([x, y]) {
-    const before = strokes.length;
-    strokes = strokes.filter((s) => !s.pts.some(([a, b]) => Math.hypot(a - x, b - y) < 14));
-    if (strokes.length !== before) draw();
+    const list = strokes();
+    const keep = list.filter((s) => !s.pts.some(([a, b]) => Math.hypot(a - x, b - y) < 14));
+    if (keep.length !== list.length) { byPage.set(page, keep); draw(); }
   }
 
   canvas.addEventListener("pointerdown", (e) => {
@@ -213,13 +372,13 @@ const ink = (() => {
     draw();
   });
   const end = () => {
-    if (live && !live.erasing && live.pts.length > 1) strokes.push(live);
+    if (live && !live.erasing && live.pts.length > 1) strokes().push(live);
     live = null;
     draw();
   };
   canvas.addEventListener("pointerup", end);
   canvas.addEventListener("pointercancel", end);
-  new ResizeObserver(size).observe($("#reading"));
+  new ResizeObserver(size).observe($("#page"));
 
   // The cursor is a pencil whose body takes the colour of the chosen pencil.
   function pencilCursor(body, tip) {
@@ -233,14 +392,15 @@ const ink = (() => {
   $(".tray").addEventListener("click", (e) => {
     const b = e.target.closest(".tool");
     if (!b) return;
-    if (b.dataset.tool === "clear") { strokes = []; draw(); return; }
+    if (b.dataset.tool === "clear") { byPage.set(page, []); draw(); return; }
     api.tool = b.dataset.tool;
     $$(".tool").forEach((t) => { const on = t === b; t.classList.toggle("on", on); t.setAttribute("aria-pressed", String(on)); });
-    $("#reading").classList.toggle("drawing", api.tool !== "read");
+    $("#page").classList.toggle("drawing", api.tool !== "read");
     pencilCursor(...CURSOR[api.tool]);
   });
 
-  api.reset = () => { strokes = []; size(); };
+  api.reset = () => { byPage.clear(); size(); };
+  api.show = (k) => { page = k; draw(); };
   return api;
 })();
 

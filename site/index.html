@@ -33,29 +33,39 @@
 </header>
 
 <main class="sheet">
-  <div class="wrap layout">
-    <aside class="shelf">
-      <p class="row-label">BOOKS</p>
-      <nav id="books" class="books" aria-label="Choose a book"></nav>
-    </aside>
-    <div class="content">
+  <div class="wrap">
     <p class="lede">Classic novels are hard for real reasons: longer sentences, older words, and a big cast with formal names. ClassicReader puts a pencil in your hand. It moves you one sentence at a time, and writes the notes an expert reader would make in the margin.</p>
 
-    <section class="rows" id="facts" aria-label="About this chapter"></section>
+    <nav id="books" class="books" aria-label="Choose a book"></nav>
 
-    <section class="read-head">
-      <div class="row-label">READ</div>
-      <div class="controls">
-        <button id="focus" class="btn" type="button" aria-pressed="true">Pencil pacer: on</button>
-        <span class="keys"><kbd>space</kbd> next sentence · <kbd>↑</kbd> back · or click any sentence</span>
-        <span id="progress" class="progress"></span>
+    <section class="spread" aria-label="Reading">
+      <div class="page-col">
+        <div class="page-stack">
+          <div id="page" class="page focus">
+            <header class="run"><span id="run-l"></span><span id="run-r"></span></header>
+            <div id="page-body" class="page-body"></div>
+            <footer id="folio" class="folio"></footer>
+            <canvas id="ink" class="ink" aria-hidden="true"></canvas>
+          </div>
+        </div>
+        <div class="turn">
+          <button id="prev" class="btn" type="button" aria-label="Previous page">‹ page</button>
+          <span id="progress" class="progress"></span>
+          <button id="next" class="btn" type="button" aria-label="Next page">page ›</button>
+        </div>
+        <div class="controls">
+          <button id="focus" class="btn" type="button" aria-pressed="true">Pencil pacer: on</button>
+          <span class="keys"><kbd>space</kbd> next sentence · <kbd>↑</kbd> back · <kbd>←</kbd><kbd>→</kbd> turn page</span>
+        </div>
       </div>
+      <aside class="notes-col">
+        <p class="row-label">MARGIN NOTES · THIS PAGE</p>
+        <div id="notes" class="notes"></div>
+      </aside>
     </section>
 
-    <section id="reading" class="reading focus">
-      <div id="text" class="text"></div>
-      <canvas id="ink" class="ink" aria-hidden="true"></canvas>
-    </section>
+    <p class="row-label chapter-label">THIS CHAPTER</p>
+    <section class="rows" id="facts" aria-label="About this chapter"></section>
 
     <section class="rows live" id="live">
       <div class="row">
@@ -86,7 +96,6 @@
         <div class="row-body">Public domain, from Project Gutenberg through the NLTK Gutenberg corpus. <a href="https://github.com/nellnellg/classicreader">Code, research and the agent team on GitHub</a>.</div>
       </div>
     </section>
-    </div>
   </div>
 </main>
 <script src="app.js"></script>
