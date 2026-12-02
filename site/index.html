@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
 
@@ -37,6 +37,16 @@
     <p class="lede">Classic novels are hard for real reasons: longer sentences, older words, and a big cast with formal names. ClassicReader puts a pencil in your hand. It moves you one sentence at a time, and writes the notes an expert reader would make in the margin.</p>
 
     <nav id="books" class="books" aria-label="Choose a book"></nav>
+
+    <section class="key" aria-label="What the marks mean">
+      <p class="row-label">KEY</p>
+      <ul>
+        <li><span class="swatch-hl">yellow</span> the sentence you're on. Click any sentence, or press <kbd>space</kbd> for the next one.</li>
+        <li><span class="gl">red circle</span> a word that's rare today. Its meaning is in the margin notes. <span class="lib NLTK">NLTK</span></li>
+        <li><span class="nm">blue box</span> the name of a person or place. <span class="lib spaCy">spaCy</span></li>
+        <li><b>WHO · DID · WHAT</b> the core of a long sentence, in the margin notes. <span class="lib spaCy">spaCy</span></li>
+      </ul>
+    </section>
 
     <section class="spread" aria-label="Reading">
       <div class="page-col">

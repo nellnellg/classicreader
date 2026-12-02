@@ -146,3 +146,18 @@ textarea { width: 100%; font: 17px/1.7 var(--serif); padding: 12px; border: 1.5p
 .live-row { display: flex; gap: 14px; align-items: center; margin: 12px 0 0; flex-wrap: wrap; }
 .status { font-size: 12px; color: var(--mute); }
 .about { margin-top: 40px; }
+
+/* key: what the marks mean */
+.key { margin: 0 0 22px; padding: 12px 0 14px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.key .row-label { margin: 0 0 6px; }
+.key ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 28px; font-size: 13px; line-height: 1.6; }
+.key li > .swatch-hl, .key li > .gl, .key li > .nm, .key li > b { font: 15px var(--serif); margin-right: 6px; }
+.key li > b { font: 700 12px var(--mono); letter-spacing: .06em; }
+
+/* hover preview: shows a sentence can be clicked */
+body:not(.drawing) #page-body .s:not(.on):hover {
+  cursor: pointer; color: var(--ink);
+  background: linear-gradient(transparent 52%, rgba(242, 195, 53, .28) 52%, rgba(242, 195, 53, .28) 94%, transparent 94%);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.swatch-hl { background: linear-gradient(transparent 52%, var(--hl) 52%, var(--hl) 94%, transparent 94%); }
