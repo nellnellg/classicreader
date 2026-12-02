@@ -83,10 +83,10 @@ document.addEventListener("click", (e) => {
 });
 
 // ---------- panels ----------
-function difficultyHTML(x) {
+function difficultyHTML(x, label = "This chapter", tip = " (panel 3)") {
   const max = Math.max(x.avg_sentence_len, x.modern_avg, 1);
   const verdict = x.times_modern >= 1.3
-    ? `Sentences here run about ${x.times_modern} times as long as in a modern novel. That is the era, not you. Read for the main clause first (panel 3).`
+    ? `Sentences here run about ${x.times_modern} times as long as in a modern novel. That is the era, not you. Read for the main clause first${tip}.`
     : `Sentence length is close to a modern novel. The challenge here is more about words and names.`;
   return `
   <div class="stats">
@@ -95,7 +95,7 @@ function difficultyHTML(x) {
     <div class="stat"><b>${x.longest_sentence}</b><span>words in the longest sentence</span></div>
   </div>
   <div class="bars">
-    <div class="bar"><span>This chapter</span><i style="width:${(100 * x.avg_sentence_len / max).toFixed(0)}%"></i><span>${x.avg_sentence_len}</span></div>
+    <div class="bar"><span>${label}</span><i style="width:${(100 * x.avg_sentence_len / max).toFixed(0)}%"></i><span>${x.avg_sentence_len}</span></div>
     <div class="bar modern"><span>Modern novel</span><i style="width:${(100 * x.modern_avg / max).toFixed(0)}%"></i><span>${x.modern_avg}</span></div>
   </div>
   <p class="verdict">${verdict}</p>
@@ -181,7 +181,7 @@ async function runLive() {
     const d = out.difficulty;
     $("#live-out").innerHTML = `
       <section class="panel"><header><h3>Know what you're in for</h3><span class="badge NLTK">NLTK · live in your browser</span></header>
-      <div class="body">${difficultyHTML(d)}</div></section>
+      <div class="body">${difficultyHTML(d, "Your text", "")}</div></section>
       <section class="panel"><header><h3>Words a modern reader may stop on</h3><span class="badge NLTK">NLTK · live in your browser</span></header>
       <div class="body">${out.rare_words.length ? `<ul class="gloss">${out.rare_words.map((w) => `<li><b>${esc(w.word)}</b> <em>${w.count}×</em></li>`).join("")}</ul>` : "<p>None. Every word is common in modern English.</p>"}
       <p class="hint">Not among the 15,000 most common words in the Brown corpus (matched by Porter stem).</p></div></section>`;
