@@ -15,8 +15,11 @@
   --pencil: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><g transform='rotate(45 14 14)'><rect x='11' y='2' width='6' height='18' rx='1' fill='%23f2c335' stroke='%23705a10' stroke-width='1'/><polygon points='11,20 17,20 14,26' fill='%23e8d2a6' stroke='%23705a10' stroke-width='1'/><polygon points='13.2,24.2 14.8,24.2 14,26' fill='%23222'/></g></svg>") 5 23, crosshair;
 }
 * { box-sizing: border-box; }
-html, body, button, a, .s, summary, kbd, .tool { cursor: var(--pencil); }
+html, body, .s, kbd { cursor: var(--pencil); }
+button, a, summary, .tool, .book-btn, .btn { cursor: pointer; }
+button:disabled { cursor: default; }
 textarea { cursor: text; }
+body.drawing { touch-action: none; -webkit-user-select: none; user-select: none; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; color: var(--ink); font: 15px/1.7 var(--mono);
@@ -114,16 +117,15 @@ h1 .y { color: var(--yellow); }
 .btn:disabled { opacity: .35; box-shadow: none; }
 .btn[aria-pressed="false"] { box-shadow: none; color: var(--mute); border-color: var(--rule); }
 
-.ink { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
-.page.drawing .ink { pointer-events: auto; cursor: var(--pencil); touch-action: none; }
+.ink { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 15; }
 
 .s { transition: color .25s; border-radius: 2px; }
 .s.on { background: linear-gradient(transparent 52%, var(--hl) 52%, var(--hl) 94%, transparent 94%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.focus .s:not(.on) { color: rgba(31, 29, 26, .38); }
+.focus .s:not(.on) { color: rgba(31, 29, 26, .62); }
 .nm { outline: 1.5px solid var(--blue); outline-offset: 1px; border-radius: 3px; }
 .gl { border: 1.5px solid var(--red); border-radius: 48% 52% 50% 46% / 60% 55% 45% 40%; padding: 0 2px; }
-.focus .s:not(.on) .nm { outline-color: rgba(59, 120, 216, .35); }
-.focus .s:not(.on) .gl { border-color: rgba(214, 69, 58, .35); }
+.focus .s:not(.on) .nm { outline-color: rgba(59, 120, 216, .55); }
+.focus .s:not(.on) .gl { border-color: rgba(214, 69, 58, .55); }
 
 /* margin notes */
 .notes-col { position: sticky; top: 70px; max-height: calc(100vh - 90px); overflow: auto; padding-right: 4px; }

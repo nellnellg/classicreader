@@ -257,7 +257,14 @@ function highlight() {
   $$(`#page-body .s[data-s="${state.current}"]`).forEach((el) => el.classList.add("on"));
   const on = $$(`.note[data-s="${state.current}"]`);
   on.forEach((nt) => nt.classList.add("on"));
-  if (on[0] && state.focus) on[0].scrollIntoView({ block: "nearest", behavior: "smooth" });
+  // Scroll only the notes column (never the whole window) so the note is in view.
+  const col = $(".notes-col");
+  if (on[0] && state.focus && col.scrollHeight > col.clientHeight) {
+    const top = on[0].getBoundingClientRect().top - col.getBoundingClientRect().top + col.scrollTop;
+    if (top < col.scrollTop || top + on[0].offsetHeight > col.scrollTop + col.clientHeight) {
+      col.scrollTo({ top: Math.max(0, top - 40), behavior: "smooth" });
+    }
+  }
   $("#progress").innerHTML = `page ${state.page + 1} of ${state.pages.length}<br><span>sentence ${state.current + 1} of ${state.sentHTML.length}</span>`;
 }
 
@@ -302,13 +309,15 @@ window.addEventListener("resize", () => {
     const w = $("#page").getBoundingClientRect().width;
     if (!state.book || Math.abs(w - lastWidth) < 2) return;
     lastWidth = w;
-    ink.reset();
     paginate();
     showPage(state.pageOf[state.current]);
   }, 200);
 });
 
-// ---------- pencils: draw on the page (marks are kept per page) ----------
+// ---------- pencils: draw anywhere on the sheet ----------
+// One canvas fixed over the window. Marks made on the book page belong to that
+// page (they follow it and come back when you turn back to it). Marks made
+// anywhere else stay where you drew them on the sheet.
 const ink = (() => {
   const canvas = $("#ink");
   const ctx = canvas.getContext("2d");
@@ -319,21 +328,25 @@ const ink = (() => {
     green: { color: "#4caf6a", width: 2.2, alpha: 0.9 },
     graphite: { color: "#2a2a2a", width: 1.6, alpha: 0.75 },
   };
-  const byPage = new Map();
+  const INTERACTIVE = "button, a, textarea, input, select, summary, label";
+  const byPage = new Map();   // page index -> strokes in page coordinates
+  let sheet = [];             // strokes in document coordinates
   let page = 0;
   let live = null;
   const api = { tool: "read" };
-  const strokes = () => { if (!byPage.has(page)) byPage.set(page, []); return byPage.get(page); };
+
+  const pageBox = () => { const r = $("#page").getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; };
+  const docPt = (e) => [e.clientX + scrollX, e.clientY + scrollY];
+  const pageStrokes = () => { if (!byPage.has(page)) byPage.set(page, []); return byPage.get(page); };
 
   function size() {
-    const r = canvas.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    canvas.width = Math.round(r.width * dpr);
-    canvas.height = Math.round(r.height * dpr);
+    canvas.width = Math.round(innerWidth * dpr);
+    canvas.height = Math.round(innerHeight * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     draw();
   }
-  function drawStroke(s) {
+  function drawStroke(s, ox, oy) {
     const p = PENS[s.pen];
     ctx.save();
     ctx.globalAlpha = p.alpha;
@@ -343,42 +356,59 @@ const ink = (() => {
     ctx.lineCap = s.pen === "yellow" ? "butt" : "round";
     ctx.lineJoin = "round";
     ctx.beginPath();
-    s.pts.forEach(([x, y], k) => (k ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+    s.pts.forEach(([x, y], k) => (k ? ctx.lineTo(x + ox, y + oy) : ctx.moveTo(x + ox, y + oy)));
     ctx.stroke();
     ctx.restore();
   }
   function draw() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    strokes().forEach(drawStroke);
-    if (live && !live.erasing) drawStroke(live);
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    const pb = pageBox();
+    sheet.forEach((s) => drawStroke(s, -scrollX, -scrollY));
+    pageStrokes().forEach((s) => drawStroke(s, pb.x - scrollX, pb.y - scrollY));
+    if (live && !live.erasing) {
+      const o = live.onPage ? [pb.x - scrollX, pb.y - scrollY] : [-scrollX, -scrollY];
+      drawStroke(live, ...o);
+    }
   }
-  const at = (e) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  let queued = false;
+  const redraw = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; draw(); }); } };
+
   function erase([x, y]) {
-    const list = strokes();
-    const keep = list.filter((s) => !s.pts.some(([a, b]) => Math.hypot(a - x, b - y) < 14));
-    if (keep.length !== list.length) { byPage.set(page, keep); draw(); }
+    const pb = pageBox();
+    const near = (ox, oy) => (s) => s.pts.some(([a, b]) => Math.hypot(a + ox - x, b + oy - y) < 14);
+    const p0 = pageStrokes();
+    const p1 = p0.filter((s) => !near(pb.x, pb.y)(s));
+    const s1 = sheet.filter((s) => !near(0, 0)(s));
+    if (p1.length !== p0.length || s1.length !== sheet.length) { byPage.set(page, p1); sheet = s1; draw(); }
   }
 
-  canvas.addEventListener("pointerdown", (e) => {
-    if (api.tool === "read") return;
-    canvas.setPointerCapture(e.pointerId);
-    if (api.tool === "eraser") { erase(at(e)); live = { erasing: true }; return; }
-    live = { pen: api.tool, pts: [at(e)] };
+  document.addEventListener("pointerdown", (e) => {
+    if (api.tool === "read" || e.button !== 0 || e.target.closest(INTERACTIVE) || e.target.closest(".tray-bar")) return;
+    e.preventDefault();
+    const pt = docPt(e);
+    if (api.tool === "eraser") { erase(pt); live = { erasing: true }; return; }
+    const pb = pageBox();
+    const onPage = pt[0] >= pb.x && pt[0] <= pb.x + pb.w && pt[1] >= pb.y && pt[1] <= pb.y + pb.h;
+    live = { pen: api.tool, onPage, pts: [onPage ? [pt[0] - pb.x, pt[1] - pb.y] : pt] };
   });
-  canvas.addEventListener("pointermove", (e) => {
+  window.addEventListener("pointermove", (e) => {
     if (!live) return;
-    if (live.erasing) { erase(at(e)); return; }
-    live.pts.push(at(e));
-    draw();
+    const pt = docPt(e);
+    if (live.erasing) { erase(pt); return; }
+    const pb = pageBox();
+    live.pts.push(live.onPage ? [pt[0] - pb.x, pt[1] - pb.y] : pt);
+    redraw();
   });
   const end = () => {
-    if (live && !live.erasing && live.pts.length > 1) strokes().push(live);
+    if (live && !live.erasing && live.pts.length > 1) (live.onPage ? pageStrokes() : sheet).push(live);
     live = null;
     draw();
   };
-  canvas.addEventListener("pointerup", end);
-  canvas.addEventListener("pointercancel", end);
-  new ResizeObserver(size).observe($("#page"));
+  window.addEventListener("pointerup", end);
+  window.addEventListener("pointercancel", end);
+  window.addEventListener("scroll", redraw, { passive: true });
+  window.addEventListener("resize", size);
+  new ResizeObserver(redraw).observe(document.body);
 
   // The cursor is a pencil whose body takes the colour of the chosen pencil.
   function pencilCursor(body, tip) {
@@ -392,14 +422,14 @@ const ink = (() => {
   $(".tray").addEventListener("click", (e) => {
     const b = e.target.closest(".tool");
     if (!b) return;
-    if (b.dataset.tool === "clear") { byPage.set(page, []); draw(); return; }
+    if (b.dataset.tool === "clear") { byPage.clear(); sheet = []; draw(); return; }
     api.tool = b.dataset.tool;
     $$(".tool").forEach((t) => { const on = t === b; t.classList.toggle("on", on); t.setAttribute("aria-pressed", String(on)); });
-    $("#page").classList.toggle("drawing", api.tool !== "read");
+    document.body.classList.toggle("drawing", api.tool !== "read");
     pencilCursor(...CURSOR[api.tool]);
   });
 
-  api.reset = () => { byPage.clear(); size(); };
+  api.reset = () => { byPage.clear(); sheet = []; size(); };
   api.show = (k) => { page = k; draw(); };
   return api;
 })();
