@@ -278,7 +278,8 @@ function turn(dir) {
 }
 
 $("#page-body").addEventListener("click", (e) => {
-  if (ink.tool !== "read") return;
+  // With a pencil, a drag draws and a quick tap picks the sentence.
+  if (ink.consumeDrag()) return;
   const s = e.target.closest(".s");
   if (s) setCurrent(+s.dataset.s);
 });
@@ -383,6 +384,7 @@ const ink = (() => {
   }
 
   document.addEventListener("pointerdown", (e) => {
+    dragged = false;
     if (api.tool === "read" || e.button !== 0 || e.target.closest(INTERACTIVE) || e.target.closest(".tray-bar")) return;
     e.preventDefault();
     const pt = docPt(e);
@@ -399,8 +401,16 @@ const ink = (() => {
     live.pts.push(live.onPage ? [pt[0] - pb.x, pt[1] - pb.y] : pt);
     redraw();
   });
+  let dragged = false;
+  api.consumeDrag = () => { const d = dragged; dragged = false; return d; };
   const end = () => {
-    if (live && !live.erasing && live.pts.length > 1) (live.onPage ? pageStrokes() : sheet).push(live);
+    // A stroke that barely moved is a tap, not a mark: keep nothing, let the click pick the sentence.
+    if (live && !live.erasing) {
+      const [x0, y0] = live.pts[0];
+      const moved = live.pts.some(([x, y]) => Math.hypot(x - x0, y - y0) > 5);
+      dragged = moved;
+      if (moved) (live.onPage ? pageStrokes() : sheet).push(live);
+    } else if (live && live.erasing) dragged = true;
     live = null;
     draw();
   };
