@@ -20,3 +20,13 @@ What each agent did on the first build, in the order the orchestrator ran them. 
 * "Kellynch Hall" tagged as a person. Fixed: names ending in Hall, Park, Street and similar are places.
 * Signs like "EAT ME" and lowercase words counted as names. Fixed: dropped.
 * Known left over: the dictionary sometimes picks a modern sense that does not fit (whale as "a very large person"). The page says meanings are modern.
+
+## Redesign: paper and pencil (Dec 1)
+
+Nelson asked for the feel of reading off paper with a pencil in hand. The reading-coach and frontend-builder changed:
+
+* Graph paper background, IBM Plex Mono for labels and margin notes, IBM Plex Serif for the book text.
+* Pencil pacer: the current sentence gets a yellow highlighter stroke and the rest fades. Space moves on, up arrow goes back.
+* Margin notes: names (spaCy) boxed in blue, rare words (NLTK) circled in red with the meaning beside the paragraph, and who / did / what for every sentence of 25+ words (spaCy).
+* Pencil tray: yellow highlighter, red, blue, green and graphite pencils, plus an eraser, to draw on the page.
+* The spacy-expert added `pages` to the JSON: the whole chapter split into sentences, with a core for long ones.

@@ -1,11 +1,13 @@
-// ClassicReader front end. Reads the JSON that pipeline/build.py wrote.
+// ClassicReader front end: paper, a pencil pacer, margin notes and pencils to draw with.
 // Owner: frontend-builder. Data shape: .claude/skills/nlp-pipeline/SKILL.md
 "use strict";
 
 const PYODIDE_URL = "https://cdn.jsdelivr.net/pyodide/v0.29.5/full/pyodide.js";
 const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => [...document.querySelectorAll(sel)];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const lib = (name) => `<span class="lib ${esc(name)}">${esc(name)}</span>`;
 
 async function getJSON(path) {
   const r = await fetch(path);
@@ -13,14 +15,15 @@ async function getJSON(path) {
   return r.json();
 }
 
-// ---------- book picker ----------
+const state = { book: null, sentences: [], current: 0, focus: true };
+
+// ---------- books ----------
 async function init() {
   const books = await getJSON("data/books.json");
-  const nav = $("#books");
-  nav.innerHTML = books.map((b) =>
-    `<button class="book-btn" type="button" data-id="${esc(b.id)}" aria-pressed="false">${esc(b.title)}<small>${esc(b.author)}, ${b.year} · Flesch ${b.flesch}</small></button>`
+  $("#books").innerHTML = books.map((b) =>
+    `<button class="book-btn" type="button" data-id="${esc(b.id)}" aria-pressed="false">${esc(b.title)}<small>${esc(b.author)} · ${b.year}</small></button>`
   ).join("");
-  nav.addEventListener("click", (e) => {
+  $("#books").addEventListener("click", (e) => {
     const btn = e.target.closest(".book-btn");
     if (btn) showBook(btn.dataset.id);
   });
@@ -29,105 +32,207 @@ async function init() {
 }
 
 async function showBook(id) {
-  document.querySelectorAll(".book-btn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.id === id)));
+  $$(".book-btn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.id === id)));
   const d = await getJSON(`data/${id}.json`);
+  state.book = d;
   history.replaceState(null, "", "#" + id);
-  $("#meta").textContent = `${d.author} · ${d.year}`;
-  $("#title").textContent = d.title;
-  $("#excerpt").innerHTML = markExcerpt(d);
-  fillPanel("#p-difficulty", d.difficulty, difficultyHTML(d.difficulty));
-  fillPanel("#p-cast", d.cast, castHTML(d.cast));
-  fillPanel("#p-cores", d.cores, coresHTML(d.cores));
-  fillPanel("#p-glossary", d.glossary, glossaryHTML(d.glossary));
-  $("#reader").hidden = false;
+  $("#facts").innerHTML = factsHTML(d);
+  renderText(d);
+  ink.reset();
+  setCurrent(0, false);
 }
 
-function fillPanel(sel, part, html) {
-  const p = $(sel);
-  const badge = p.querySelector("[data-lib]");
-  badge.textContent = part.library; // label-the-library: read from the data, never hard-coded
-  badge.className = "badge " + part.library;
-  p.querySelector(".body").innerHTML = html;
+// ---------- the numbers, as labeled rows ----------
+function factsHTML(d) {
+  const x = d.difficulty;
+  const verdict = x.times_modern >= 1.3
+    ? `Sentences run about ${x.times_modern}× as long as a modern novel. That is the era, not you. The pacer below helps.`
+    : `Sentence length is close to a modern novel. Watch the words and names instead.`;
+  const names = d.cast.items.slice(0, 10).map((c) => `<span><span class="box">${esc(c.name)}</span> <span class="mute">${esc(c.kind)}</span></span>`).join("");
+  const longs = d.cores.items.length;
+  return `
+  <div class="row"><div class="row-label">BOOK</div><div class="row-body"><span class="big">${esc(d.title)}</span><br><span class="mute">${esc(d.author)}, ${d.year} · chapter 1 · ${x.words.toLocaleString()} words</span></div></div>
+  <div class="row"><div class="row-label">HOW HARD ${lib(x.library)}</div><div class="row-body"><span class="big">${x.flesch}</span> <span class="mute">Flesch reading ease (0 hard, 100 easy): ${esc(x.band)} · US grade ${x.grade}</span></div></div>
+  <div class="row"><div class="row-label">SENTENCES ${lib(x.library)}</div><div class="row-body"><span class="big">${x.avg_sentence_len}</span> <span class="mute">words on average vs ${x.modern_avg} in a modern novel · longest ${x.longest_sentence}</span><br>${verdict}</div></div>
+  <div class="row"><div class="row-label">WHO'S WHO ${lib(d.cast.library)}</div><div class="row-body cast-inline">${names}<br><span class="mute">Boxed in blue on the page. Names of one person are grouped.</span></div></div>
+  <div class="row"><div class="row-label">ODD WORDS ${lib(d.glossary.library)}</div><div class="row-body">${d.glossary.items.length} words rare in modern English, <span class="gl">circled</span> in red, meaning in the margin.</div></div>
+  <div class="row"><div class="row-label">LONG ONES ${lib(d.pages.library)}</div><div class="row-body">The pacer writes who / did / what in the margin when it reaches a sentence of 25+ words. ${longs ? `The longest here is ${d.cores.items[0].length} words.` : ""}</div></div>`;
 }
 
-// ---------- excerpt with names and glossary words marked ----------
-function markExcerpt(d) {
-  const names = new Set();
-  d.cast.items.forEach((c) => { names.add(c.name); c.aliases.forEach((a) => names.add(a)); });
+// ---------- the text with margin notes ----------
+function renderText(d) {
+  const nameOf = new Map();
+  d.cast.items.forEach((c) => [c.name, ...c.aliases].forEach((n) => nameOf.set(n, c)));
   const gloss = new Map(d.glossary.items.map((g) => [g.word, g]));
-  const parts = [...names].sort((a, b) => b.length - a.length).map(reEsc);
-  const nameRe = parts.length ? new RegExp(`\\b(${parts.join("|")})\\b`, "g") : null;
-  const markWords = (seg) => esc(seg).replace(/_([^_]+)_/g, "<em>$1</em>").replace(/\b[a-z]+\b/g, (w) => {
-    const g = gloss.get(w);
-    if (!g) return w;
-    const meaning = g.gloss ? g.gloss : "not in the dictionary";
-    return `<button type="button" class="gl" data-tip="${esc(meaning)}">${w}</button>`;
+  const names = [...nameOf.keys()].sort((a, b) => b.length - a.length).map(reEsc);
+  const nameRe = names.length ? new RegExp(`\\b(${names.join("|")})\\b`, "g") : null;
+  const seenName = new Set();
+  const seenWord = new Set();
+  state.sentences = [];
+  let i = 0;
+  const html = d.pages.paragraphs.map((para) => {
+    const notes = [];
+    const body = para.map((s) => {
+      const idx = i++;
+      state.sentences.push(s);
+      const marked = markSentence(s.text, nameRe, gloss, (name) => {
+        const c = nameOf.get(name);
+        if (c && !seenName.has(c.name)) {
+          seenName.add(c.name);
+          const also = c.aliases.length ? ` <span class="mute">(also ${c.aliases.map(esc).join(", ")})</span>` : "";
+          notes.push(`<p class="note" data-s="${idx}"><span class="w-blue"><b>${esc(c.name)}</b></span> ${esc(c.kind)}${also}${lib("spaCy")}</p>`);
+        }
+      }, (word) => {
+        const g = gloss.get(word);
+        if (g && !seenWord.has(word)) {
+          seenWord.add(word);
+          const meaning = g.gloss ? esc(g.gloss) : "not in the dictionary, probably an old or rare form";
+          const tag = g.kind === "modern sense" ? ' <span class="mute">(modern meaning)</span>' : "";
+          notes.push(`<p class="note" data-s="${idx}"><span class="w-red"><b>${esc(word)}</b></span> = ${meaning}${tag}${lib("NLTK")}</p>`);
+        }
+      });
+      if (s.core) {
+        const c = s.core;
+        notes.push(`<p class="note core" data-s="${idx}"><span class="mute">${c.length} words, the core is:</span>${lib("spaCy")}<br>
+          <span class="k">WHO</span> <b>${esc(c.subject || "(implied)")}</b><br>
+          <span class="k">DID</span> <b>${esc(c.verb)}</b><br>
+          ${c.object ? `<span class="k">WHAT</span> <b>${esc(c.object)}</b><br>` : ""}
+          <span class="mute">+ ${c.side_clauses} side clause${c.side_clauses === 1 ? "" : "s"} hung on it</span></p>`);
+      }
+      return `<span class="s" data-s="${idx}">${marked}</span>`;
+    }).join("");
+    return `<div class="para"><p>${body}</p><aside class="margin">${notes.join("")}</aside></div>`;
+  }).join("");
+  $("#text").innerHTML = html;
+}
+
+function markSentence(text, nameRe, gloss, onName, onWord) {
+  const words = (seg) => esc(seg).replace(/_([^_]+)_/g, "<em>$1</em>").replace(/\b[a-z]+\b/g, (w) => {
+    if (!gloss.has(w)) return w;
+    onWord(w);
+    return `<span class="gl">${w}</span>`;
   });
-  return d.excerpt.split("\n\n").map((para) => {
-    // split() with a capture group puts the names at the odd positions.
-    const pieces = nameRe ? para.split(nameRe) : [para];
-    const html = pieces.map((seg, i) => (i % 2 ? `<span class="nm">${esc(seg)}</span>` : markWords(seg))).join("");
-    return `<p>${html}</p>`;
+  const pieces = nameRe ? text.split(nameRe) : [text];
+  return pieces.map((seg, k) => {
+    if (k % 2 === 0) return words(seg);
+    onName(seg);
+    return `<span class="nm">${esc(seg)}</span>`;
   }).join("");
 }
 
-document.addEventListener("click", (e) => {
-  const w = e.target.closest("button.gl");
-  if (!w) return;
-  const next = w.nextElementSibling;
-  if (next && next.classList.contains("tip")) { next.remove(); return; }
-  const tip = document.createElement("span");
-  tip.className = "tip";
-  tip.textContent = `${w.textContent}: ${w.dataset.tip}`;
-  w.after(tip);
+// ---------- pencil pacer ----------
+function setCurrent(i, scroll = true) {
+  const n = state.sentences.length;
+  state.current = Math.max(0, Math.min(n - 1, i));
+  $$(".s.on, .note.on, .para.here").forEach((el) => el.classList.remove("on", "here"));
+  const el = document.querySelector(`.s[data-s="${state.current}"]`);
+  if (el) { el.classList.add("on"); el.closest(".para").classList.add("here"); }
+  $$(`.note[data-s="${state.current}"]`).forEach((nt) => nt.classList.add("on"));
+  $("#progress").textContent = `sentence ${state.current + 1} of ${n}`;
+  if (scroll && el && state.focus) el.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+$("#text").addEventListener("click", (e) => {
+  if (ink.tool !== "read") return;
+  const s = e.target.closest(".s");
+  if (s) setCurrent(+s.dataset.s, false);
 });
 
-// ---------- panels ----------
-function difficultyHTML(x, label = "This chapter", tip = " (panel 3)") {
-  const max = Math.max(x.avg_sentence_len, x.modern_avg, 1);
-  const verdict = x.times_modern >= 1.3
-    ? `Sentences here run about ${x.times_modern} times as long as in a modern novel. That is the era, not you. Read for the main clause first${tip}.`
-    : `Sentence length is close to a modern novel. The challenge here is more about words and names.`;
-  return `
-  <div class="stats">
-    <div class="stat"><b>${x.flesch}</b><span>Flesch ease (0 hard, 100 easy): ${esc(x.band)}</span></div>
-    <div class="stat"><b>${x.grade}</b><span>US school grade level</span></div>
-    <div class="stat"><b>${x.longest_sentence}</b><span>words in the longest sentence</span></div>
-  </div>
-  <div class="bars">
-    <div class="bar"><span>${label}</span><i style="width:${(100 * x.avg_sentence_len / max).toFixed(0)}%"></i><span>${x.avg_sentence_len}</span></div>
-    <div class="bar modern"><span>Modern novel</span><i style="width:${(100 * x.modern_avg / max).toFixed(0)}%"></i><span>${x.modern_avg}</span></div>
-  </div>
-  <p class="verdict">${verdict}</p>
-  <p class="hint">${x.words.toLocaleString()} words, ${x.sentences} sentences. Average words per sentence shown above.</p>`;
-}
+document.addEventListener("keydown", (e) => {
+  if (!state.focus || e.target.closest("textarea, input, button")) return;
+  if ([" ", "ArrowDown", "j"].includes(e.key)) { e.preventDefault(); setCurrent(state.current + 1); }
+  if (["ArrowUp", "k"].includes(e.key)) { e.preventDefault(); setCurrent(state.current - 1); }
+});
 
-function castHTML(c) {
-  if (!c.items.length) return "<p>No names found.</p>";
-  return `<ul class="cast">${c.items.map((i) => `
-    <li><span class="kind">${esc(i.kind)}</span><b>${esc(i.name)}</b>
-      ${i.aliases.length ? `<span class="alias">also ${i.aliases.map(esc).join(", ")}</span>` : ""}
-      <span class="count">${i.count}×</span></li>`).join("")}</ul>`;
-}
+$("#focus").addEventListener("click", () => {
+  state.focus = !state.focus;
+  $("#focus").setAttribute("aria-pressed", String(state.focus));
+  $("#focus").textContent = `Pencil pacer: ${state.focus ? "on" : "off"}`;
+  $("#reading").classList.toggle("focus", state.focus);
+});
 
-function coresHTML(c) {
-  if (!c.items.length) return "<p>No sentences over 30 words. Nice.</p>";
-  return c.items.map((s) => {
-    const who = s.subject ? `<b>${esc(s.subject)}</b>` : "<b>(you, or implied)</b>";
-    const what = s.object ? ` <b>${esc(s.object)}</b>` : "";
-    return `<div class="core">
-      <div class="line">${who} → <b>${esc(s.verb)}</b>${what ? " →" + what : ""}</div>
-      <div class="meta">${s.length} words · ${s.side_clauses} side clause${s.side_clauses === 1 ? "" : "s"} hung on the core</div>
-      <details><summary>Show the full sentence</summary><p>${esc(s.sentence)}</p></details>
-    </div>`;
-  }).join("");
-}
+// ---------- pencils: draw on the page ----------
+const ink = (() => {
+  const canvas = $("#ink");
+  const ctx = canvas.getContext("2d");
+  const PENS = {
+    yellow: { color: "#f2c335", width: 16, alpha: 0.45, mode: "multiply" },
+    red: { color: "#d6453a", width: 2.2, alpha: 0.9 },
+    blue: { color: "#3b78d8", width: 2.2, alpha: 0.9 },
+    green: { color: "#4caf6a", width: 2.2, alpha: 0.9 },
+    graphite: { color: "#2a2a2a", width: 1.6, alpha: 0.75 },
+  };
+  let strokes = [];
+  let live = null;
+  const api = { tool: "read" };
 
-function glossaryHTML(g) {
-  if (!g.items.length) return "<p>No rare words found.</p>";
-  return `<ul class="gloss">${g.items.map((i) => `
-    <li><b>${esc(i.word)}</b><em>${esc(i.kind)}</em><br>${i.gloss ? esc(i.gloss) : "Not in the dictionary. Probably an old or rare form."}</li>`).join("")}</ul>`;
-}
+  function size() {
+    const r = canvas.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.round(r.width * dpr);
+    canvas.height = Math.round(r.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();
+  }
+  function drawStroke(s) {
+    const p = PENS[s.pen];
+    ctx.save();
+    ctx.globalAlpha = p.alpha;
+    ctx.globalCompositeOperation = p.mode || "source-over";
+    ctx.strokeStyle = p.color;
+    ctx.lineWidth = p.width;
+    ctx.lineCap = s.pen === "yellow" ? "butt" : "round";
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    s.pts.forEach(([x, y], k) => (k ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+    ctx.stroke();
+    ctx.restore();
+  }
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    strokes.forEach(drawStroke);
+    if (live) drawStroke(live);
+  }
+  const at = (e) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  function erase([x, y]) {
+    const before = strokes.length;
+    strokes = strokes.filter((s) => !s.pts.some(([a, b]) => Math.hypot(a - x, b - y) < 14));
+    if (strokes.length !== before) draw();
+  }
+
+  canvas.addEventListener("pointerdown", (e) => {
+    if (api.tool === "read") return;
+    canvas.setPointerCapture(e.pointerId);
+    if (api.tool === "eraser") { erase(at(e)); live = { erasing: true }; return; }
+    live = { pen: api.tool, pts: [at(e)] };
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    if (!live) return;
+    if (live.erasing) { erase(at(e)); return; }
+    live.pts.push(at(e));
+    draw();
+  });
+  const end = () => {
+    if (live && !live.erasing && live.pts.length > 1) strokes.push(live);
+    live = null;
+    draw();
+  };
+  canvas.addEventListener("pointerup", end);
+  canvas.addEventListener("pointercancel", end);
+  new ResizeObserver(size).observe($("#reading"));
+
+  $(".tray").addEventListener("click", (e) => {
+    const b = e.target.closest(".tool");
+    if (!b) return;
+    if (b.dataset.tool === "clear") { strokes = []; draw(); return; }
+    api.tool = b.dataset.tool;
+    $$(".tool").forEach((t) => { const on = t === b; t.classList.toggle("on", on); t.setAttribute("aria-pressed", String(on)); });
+    $("#reading").classList.toggle("drawing", api.tool !== "read");
+  });
+
+  api.reset = () => { strokes = []; size(); };
+  return api;
+})();
 
 // ---------- live box: NLTK in the browser through Pyodide ----------
 let pyReady = null;
@@ -141,12 +246,12 @@ function loadScript(src) {
 }
 
 async function bootPython(say) {
-  say("Loading Python in your browser (first time takes a few seconds)…");
+  say("loading Python in your browser (first time takes a few seconds)…");
   await loadScript(PYODIDE_URL);
   const py = await loadPyodide();
-  say("Loading NLTK…");
+  say("loading NLTK…");
   await py.loadPackage("nltk");
-  say("Loading the sentence model and word list…");
+  say("loading the sentence model and word list…");
   const files = await getJSON("nltk_data/files.json");
   for (const f of files) {
     const buf = new Uint8Array(await (await fetch("nltk_data/" + f)).arrayBuffer());
@@ -169,7 +274,7 @@ STEMS = set(json.loads(STEMS_JSON))
 async function runLive() {
   const text = $("#paste").value.trim();
   const say = (m) => { $("#status").textContent = m; };
-  if (text.split(/\s+/).length < 15) { say("Paste at least a couple of sentences."); return; }
+  if (text.split(/\s+/).length < 15) { say("paste at least a couple of sentences"); return; }
   const btn = $("#run");
   btn.disabled = true;
   try {
@@ -178,17 +283,18 @@ async function runLive() {
     say("NLTK is reading…");
     py.globals.set("TEXT", text);
     const out = JSON.parse(py.runPython("json.dumps(live_nltk.analyze(TEXT, STEMS))"));
-    const d = out.difficulty;
+    const x = out.difficulty;
+    const words = out.rare_words.length
+      ? out.rare_words.map((w) => `<span class="gl">${esc(w.word)}</span>`).join(" ")
+      : "none, every word is common in modern English";
     $("#live-out").innerHTML = `
-      <section class="panel"><header><h3>Know what you're in for</h3><span class="badge NLTK">NLTK · live in your browser</span></header>
-      <div class="body">${difficultyHTML(d, "Your text", "")}</div></section>
-      <section class="panel"><header><h3>Words a modern reader may stop on</h3><span class="badge NLTK">NLTK · live in your browser</span></header>
-      <div class="body">${out.rare_words.length ? `<ul class="gloss">${out.rare_words.map((w) => `<li><b>${esc(w.word)}</b> <em>${w.count}×</em></li>`).join("")}</ul>` : "<p>None. Every word is common in modern English.</p>"}
-      <p class="hint">Not among the 15,000 most common words in the Brown corpus (matched by Porter stem).</p></div></section>`;
-    say("Done. Python ran this in your browser.");
+      <div class="row"><div class="row-label">HOW HARD ${lib("NLTK")}</div><div class="row-body"><span class="big">${x.flesch}</span> <span class="mute">Flesch reading ease: ${esc(x.band)} · US grade ${x.grade}</span></div></div>
+      <div class="row"><div class="row-label">SENTENCES ${lib("NLTK")}</div><div class="row-body"><span class="big">${x.avg_sentence_len}</span> <span class="mute">words on average vs ${x.modern_avg} in a modern novel · ${x.sentences} sentences · longest ${x.longest_sentence}</span></div></div>
+      <div class="row"><div class="row-label">ODD WORDS ${lib("NLTK")}</div><div class="row-body">${words}<br><span class="mute">Not among the 15,000 most common words in the Brown corpus.</span></div></div>`;
+    say("done, Python ran this in your browser");
   } catch (err) {
     pyReady = null;
-    say("Something went wrong: " + err.message);
+    say("something went wrong: " + err.message);
   } finally {
     btn.disabled = false;
   }

@@ -3,7 +3,1109 @@
  "title": "The Man Who Was Thursday",
  "author": "G. K. Chesterton",
  "year": 1908,
- "excerpt": "THE suburb of Saffron Park lay on the sunset side of London, as red and ragged as a cloud of sunset. It was built of a bright brick throughout; its sky-line was fantastic, and even its ground plan was wild. It had been the outburst of a speculative builder, faintly tinged with art, who called its architecture sometimes Elizabethan and sometimes Queen Anne, apparently under the impression that the two sovereigns were identical. It was described with some justice as an artistic colony, though it never in any definable way produced any art. But although its pretensions to be an intellectual centre were a little vague, its pretensions to be a pleasant place were quite indisputable. The stranger who looked for the first time at the quaint red houses could only think how very oddly shaped the people must be who could fit in to them. Nor when he met the people was he disappointed in this respect. The place was not only pleasant, but perfect, if once he could regard it not as a deception but rather as a dream. Even if the people were not \"artists,\" the whole was nevertheless artistic. That young man with the long, auburn hair and the impudent face — that young man was not really a poet; but surely he was a poem. That old gentleman with the wild, white beard and the wild, white hat — that venerable humbug was not really a philosopher; but at least he was the cause of philosophy in others. That scientific gentleman with the bald, egg-like head and the bare, bird-like neck had no real right to the airs of science that he assumed. He had not discovered anything new in biology; but what biological creature could he have discovered more singular than himself? Thus, and thus only, the whole place had properly to be regarded; it had to be considered not so much as a workshop for artists, but as a frail but finished work of art. A man who stepped into its social atmosphere felt as if he had stepped into a written comedy.",
+ "pages": {
+  "library": "spaCy",
+  "paragraphs": [
+   [
+    {
+     "text": "THE suburb of Saffron Park lay on the sunset side of London, as red and ragged as a cloud of sunset. "
+    },
+    {
+     "text": "It was built of a bright brick throughout; its sky-line was fantastic, and even its ground plan was wild. "
+    },
+    {
+     "text": "It had been the outburst of a speculative builder, faintly tinged with art, who called its architecture sometimes Elizabethan and sometimes Queen Anne, apparently under the impression that the two sovereigns were identical. ",
+     "core": {
+      "length": 33,
+      "subject": "It",
+      "verb": "had been",
+      "object": "the outburst of a speculative builder",
+      "side_clauses": 3
+     }
+    },
+    {
+     "text": "It was described with some justice as an artistic colony, though it never in any definable way produced any art. "
+    },
+    {
+     "text": "But although its pretensions to be an intellectual centre were a little vague, its pretensions to be a pleasant place were quite indisputable. "
+    },
+    {
+     "text": "The stranger who looked for the first time at the quaint red houses could only think how very oddly shaped the people must be who could fit in to them. ",
+     "core": {
+      "length": 30,
+      "subject": "The stranger who looked for the first time at the …",
+      "verb": "could think",
+      "object": null,
+      "side_clauses": 4
+     }
+    },
+    {
+     "text": "Nor when he met the people was he disappointed in this respect. "
+    },
+    {
+     "text": "The place was not only pleasant, but perfect, if once he could regard it not as a deception but rather as a dream. "
+    },
+    {
+     "text": "Even if the people were not \"artists,\" the whole was nevertheless artistic. "
+    },
+    {
+     "text": "That young man with the long, auburn hair and the impudent face — that young man was not really a poet; but surely he was a poem. ",
+     "core": {
+      "length": 26,
+      "subject": "young man",
+      "verb": "not was",
+      "object": "a poet",
+      "side_clauses": 1
+     }
+    },
+    {
+     "text": "That old gentleman with the wild, white beard and the wild, white hat — that venerable humbug was not really a philosopher; but at least he was the cause of philosophy in others. ",
+     "core": {
+      "length": 32,
+      "subject": "That old gentleman with the wild, white beard and …",
+      "verb": "not was",
+      "object": "a philosopher",
+      "side_clauses": 1
+     }
+    },
+    {
+     "text": "That scientific gentleman with the bald, egg-like head and the bare, bird-like neck had no real right to the airs of science that he assumed. ",
+     "core": {
+      "length": 27,
+      "subject": "That scientific gentleman with the bald, egg - like …",
+      "verb": "had",
+      "object": "no real right to the airs of science",
+      "side_clauses": 1
+     }
+    },
+    {
+     "text": "He had not discovered anything new in biology; but what biological creature could he have discovered more singular than himself? "
+    },
+    {
+     "text": "Thus, and thus only, the whole place had properly to be regarded; it had to be considered not so much as a workshop for artists, but as a frail but finished work of art. ",
+     "core": {
+      "length": 34,
+      "subject": "it",
+      "verb": "had",
+      "object": null,
+      "side_clauses": 3
+     }
+    },
+    {
+     "text": "A man who stepped into its social atmosphere felt as if he had stepped into a written comedy."
+    }
+   ],
+   [
+    {
+     "text": "More especially this attractive unreality fell upon it about nightfall, when the extravagant roofs were dark against the afterglow and the whole insane village seemed as separate as a drifting cloud. ",
+     "core": {
+      "length": 31,
+      "subject": "More especially this attractive unreality",
+      "verb": "fell",
+      "object": null,
+      "side_clauses": 2
+     }
+    },
+    {
+     "text": "This again was more strongly true of the many nights of local festivity, when the little gardens were often illuminated, and the big Chinese lanterns glowed in the dwarfish trees like some fierce and monstrous fruit. ",
+     "core": {
+      "length": 36,
+      "subject": "This",
+      "verb": "was",
+      "object": "more strongly true of the many nights of …",
+      "side_clauses": 2
+     }
+    },
+    {
+     "text": "And this was strongest of all on one particular evening, still vaguely remembered in the locality, of which the auburn-haired poet was the hero. ",
+     "core": {
+      "length": 25,
+      "subject": null,
+      "verb": "remembered",
+      "object": null,
+      "side_clauses": 2
+     }
+    },
+    {
+     "text": "It was not by any means the only evening of which he was the hero. "
+    },
+    {
+     "text": "On many nights those passing by his little back garden might hear his high, didactic voice laying down the law to men and particularly to women. ",
+     "core": {
+      "length": 26,
+      "subject": "those passing by his little back garden",
+      "verb": "might hear",
+      "object": null,
+      "side_clauses": 2
+     }
+    },
+    {
+     "text": "The attitude of women in such cases was indeed one of the paradoxes of the place. "
+    },
+    {
+     "text": "Most of the women were of the kind vaguely called emancipated, and professed some protest against male supremacy. "
+    },
+    {
+     "text": "Yet these new women would always pay to a man the extravagant compliment which no ordinary woman ever pays to him, that of listening while he is talking. ",
+     "core": {
+      "length": 28,
+      "subject": "these new women",
+      "verb": "would pay",
+      "object": "the extravagant compliment which no ordinary woman ever …",
+      "side_clauses": 2
+     }
+    },
+    {
+     "text": "And Mr. Lucian Gregory, the red-haired poet, was really (in some sense) a man worth listening to, even if one only laughed at the end of it. ",
+     "core": {
+      "length": 27,
+      "subject": "a man worth listening to,",
+      "verb": "was laughed",
+      "object": null,
+      "side_clauses": 1
+     }
+    },
+    {
+     "text": "He put the old cant of the lawlessness of art and the art of lawlessness with a certain impudent freshness which gave at least a momentary pleasure. ",
+     "core": {
+      "length": 28,
+      "subject": "He",
+      "verb": "put",
+      "object": "the old",
+      "side_clauses": 1
+     }
+    },
+    {
+     "text": "He was helped in some degree by the arresting oddity of his appearance, which he worked, as the phrase goes, for all it was worth. ",
+     "core": {
+      "length": 25,
+      "subject": "He",
+      "verb": "was helped",
+      "object": null,
+      "side_clauses": 3
+     }
+    },
+    {
+     "text": "His dark red hair parted in the middle was literally like a woman's, and curved into the slow curls of a virgin in a pre-Raphaelite picture. ",
+     "core": {
+      "length": 27,
+      "subject": "His dark red hair parted in the middle",
+      "verb": "was",
+      "object": null,
+      "side_clauses": 2
+     }
+    },
+    {
+     "text": "From within this almost saintly oval, however, his face projected suddenly broad and brutal, the chin carried forward with a look of cockney contempt. "
+    },
+    {
+     "text": "This combination at once tickled and terrified the nerves of a neurotic population. "
+    },
+    {
+     "text": "He seemed like a walking blasphemy, a blend of the angel and the ape."
+    }
+   ],
+   [
+    {
+     "text": "This particular evening, if it is remembered for nothing else, will be remembered in that place for its strange sunset. "
+    },
+    {
+     "text": "It looked like the end of the world. "
+    },
+    {
+     "text": "All the heaven seemed covered with a quite vivid and palpable plumage; you could only say that the sky was full of feathers, and of feathers that almost brushed the face. ",
+     "core": {
+      "length": 31,
+      "subject": "you",
+      "verb": "could say",
+      "object": null,
+      "side_clauses": 3
+     }
+    },
+    {
+     "text": "Across the great part of the dome they were grey, with the strangest tints of violet and mauve and an unnatural pink or pale green; but towards the west the whole grew past description, transparent and passionate, and the last red-hot plumes of it covered up the sun like something too good to be seen. ",
+     "core": {
+      "length": 56,
+      "subject": "the whole",
+      "verb": "grew",
+      "object": null,
+      "side_clauses": 3
+     }
+    },
+    {
+     "text": "The whole was so close about the earth, as to express nothing but a violent secrecy. "
+    },
+    {
+     "text": "The very empyrean seemed to be a secret. "
+    },
+    {
+     "text": "It expressed that splendid smallness which is the soul of local patriotism. "
+    },
+    {
+     "text": "The very sky seemed small."
+    }
+   ],
+   [
+    {
+     "text": "I say that there are some inhabitants who may remember the evening if only by that oppressive sky. "
+    },
+    {
+     "text": "There are others who may remember it because it marked the first appearance in the place of the second poet of Saffron Park. "
+    },
+    {
+     "text": "For a long time the red-haired revolutionary had reigned without a rival; it was upon the night of the sunset that his solitude suddenly ended. ",
+     "core": {
+      "length": 26,
+      "subject": "it",
+      "verb": "was",
+      "object": null,
+      "side_clauses": 2
+     }
+    },
+    {
+     "text": "The new poet, who introduced himself by the name of Gabriel Syme was a very mild-looking mortal, with a fair, pointed beard and faint, yellow hair. ",
+     "core": {
+      "length": 27,
+      "subject": "The new poet, who introduced himself by the name …",
+      "verb": "was",
+      "object": "a very mild - looking mortal",
+      "side_clauses": 1
+     }
+    },
+    {
+     "text": "But an impression grew that he was less meek than he looked. "
+    },
+    {
+     "text": "He signalised his entrance by differing with the established poet, Gregory, upon the whole nature of poetry. "
+    },
+    {
+     "text": "He said that he (Syme) was poet of law, a poet of order; nay, he said he was a poet of respectability. "
+    },
+    {
+     "text": "So all the Saffron Parkers looked at him as if he had that moment fallen out of that impossible sky."
+    }
+   ],
+   [
+    {
+     "text": "In fact, Mr. Lucian Gregory, the anarchic poet, connected the two events."
+    }
+   ],
+   [
+    {
+     "text": "\"It may well be,\" he said, in his sudden lyrical manner, \"it may well be on such a night of clouds and cruel colours that there is brought forth upon the earth such a portent as a respectable poet. ",
+     "core": {
+      "length": 39,
+      "subject": "It",
+      "verb": "may be",
+      "object": null,
+      "side_clauses": 2
+     }
+    },
+    {
+     "text": "You say you are a poet of law; I say you are a contradiction in terms. "
+    },
+    {
+     "text": "I only wonder there were not comets and earthquakes on the night you appeared in this garden.\""
+    }
+   ],
+   [
+    {
+     "text": "The man with the meek blue eyes and the pale, pointed beard endured these thunders with a certain submissive solemnity. "
+    },
+    {
+     "text": "The third party of the group, Gregory's sister Rosamond, who had her brother's braids of red hair, but a kindlier face underneath them, laughed with such mixture of admiration and disapproval as she gave commonly to the family oracle.",
+     "core": {
+      "length": 39,
+      "subject": "The third party of the group, Gregory 's sister …",
+      "verb": "laughed",
+      "object": null,
+      "side_clauses": 2
+     }
+    }
+   ],
+   [
+    {
+     "text": "Gregory resumed in high oratorical good humour."
+    }
+   ],
+   [
+    {
+     "text": "\"An artist is identical with an anarchist,\" he cried. "
+    },
+    {
+     "text": "\"You might transpose the words anywhere. "
+    },
+    {
+     "text": "An anarchist is an artist. "
+    },
+    {
+     "text": "The man who throws a bomb is an artist, because he prefers a great moment to everything. "
+    },
+    {
+     "text": "He sees how much more valuable is one burst of blazing light, one peal of perfect thunder, than the mere common bodies of a few shapeless policemen. ",
+     "core": {
+      "length": 27,
+      "subject": "He",
+      "verb": "sees",
+      "object": null,
+      "side_clauses": 1
+     }
+    },
+    {
+     "text": "An artist disregards all governments, abolishes all conventions. "
+    },
+    {
+     "text": "The poet delights in disorder only. "
+    },
+    {
+     "text": "If it were not so, the most poetical thing in the world would be the Underground Railway.\""
+    }
+   ],
+   [
+    {
+     "text": "\"So it is,\" said Mr. Syme."
+    }
+   ],
+   [
+    {
+     "text": "\"Nonsense!\" said Gregory, who was very rational when anyone else attempted paradox. "
+    },
+    {
+     "text": "\"Why do all the clerks and navvies in the railway trains look so sad and tired, so very sad and tired? "
+    },
+    {
+     "text": "I will tell you. "
+    },
+    {
+     "text": "It is because they know that the train is going right. "
+    },
+    {
+     "text": "It is because they know that whatever place they have taken a ticket for that place they will reach. "
+    },
+    {
+     "text": "It is because after they have passed Sloane Square they know that the next station must be Victoria, and nothing but Victoria. "
+    },
+    {
+     "text": "Oh, their wild rapture! "
+    },
+    {
+     "text": "oh, their eyes like stars and their souls again in Eden, if the next station were unaccountably Baker Street!\""
+    }
+   ],
+   [
+    {
+     "text": "\"It is you who are unpoetical,\" replied the poet Syme. "
+    },
+    {
+     "text": "\"If what you say of clerks is true, they can only be as prosaic as your poetry. "
+    },
+    {
+     "text": "The rare, strange thing is to hit the mark; the gross, obvious thing is to miss it. "
+    },
+    {
+     "text": "We feel it is epical when man with one wild arrow strikes a distant bird. "
+    },
+    {
+     "text": "Is it not also epical when man with one wild engine strikes a distant station? "
+    },
+    {
+     "text": "Chaos is dull; because in chaos the train might indeed go anywhere, to Baker Street or to Bagdad. "
+    },
+    {
+     "text": "But man is a magician, and his whole magic is in this, that he does say Victoria, and lo! "
+    },
+    {
+     "text": "it is Victoria. "
+    },
+    {
+     "text": "No, take your books of mere poetry and prose; let me read a time table, with tears of pride. "
+    },
+    {
+     "text": "Take your Byron, who commemorates the defeats of man; give me Bradshaw, who commemorates his victories. "
+    },
+    {
+     "text": "Give me Bradshaw, I say!\""
+    }
+   ],
+   [
+    {
+     "text": "\"Must you go?\" inquired Gregory sarcastically."
+    }
+   ],
+   [
+    {
+     "text": "\"I tell you,\" went on Syme with passion, \"that every time a train comes in I feel that it has broken past batteries of besiegers, and that man has won a battle against chaos. ",
+     "core": {
+      "length": 34,
+      "subject": "I",
+      "verb": "feel",
+      "object": null,
+      "side_clauses": 5
+     }
+    },
+    {
+     "text": "You say contemptuously that when one has left Sloane Square one must come to Victoria. "
+    },
+    {
+     "text": "I say that one might do a thousand things instead, and that whenever I really come there I have the sense of hairbreadth escape. "
+    },
+    {
+     "text": "And when I hear the guard shout out the word 'Victoria,' it is not an unmeaning word. "
+    },
+    {
+     "text": "It is to me the cry of a herald announcing conquest. "
+    },
+    {
+     "text": "It is to me indeed 'Victoria'; it is the victory of Adam.\""
+    }
+   ],
+   [
+    {
+     "text": "Gregory wagged his heavy, red head with a slow and sad smile."
+    }
+   ],
+   [
+    {
+     "text": "\"And even then,\" he said, \"we poets always ask the question, 'And what is Victoria now that you have got there ?' "
+    },
+    {
+     "text": "You think Victoria is like the New Jerusalem. "
+    },
+    {
+     "text": "We know that the New Jerusalem will only be like Victoria. "
+    },
+    {
+     "text": "Yes, the poet will be discontented even in the streets of heaven. "
+    },
+    {
+     "text": "The poet is always in revolt.\""
+    }
+   ],
+   [
+    {
+     "text": "\"There again,\" said Syme irritably, \"what is there poetical about being in revolt ? "
+    },
+    {
+     "text": "You might as well say that it is poetical to be sea-sick. "
+    },
+    {
+     "text": "Being sick is a revolt. "
+    },
+    {
+     "text": "Both being sick and being rebellious may be the wholesome thing on certain desperate occasions; but I'm hanged if I can see why they are poetical. ",
+     "core": {
+      "length": 26,
+      "subject": "Both",
+      "verb": "being",
+      "object": "sick",
+      "side_clauses": 4
+     }
+    },
+    {
+     "text": "Revolt in the abstract is — revolting. "
+    },
+    {
+     "text": "It's mere vomiting.\""
+    }
+   ],
+   [
+    {
+     "text": "The girl winced for a flash at the unpleasant word, but Syme was too hot to heed her."
+    }
+   ],
+   [
+    {
+     "text": "\"It is things going right,\" he cried, \"that is poetical "
+    },
+    {
+     "text": "I Our digestions, for instance, going sacredly and silently right, that is the foundation of all poetry. "
+    },
+    {
+     "text": "Yes, the most poetical thing, more poetical than the flowers, more poetical than the stars — the most poetical thing in the world is not being sick.\"",
+     "core": {
+      "length": 26,
+      "subject": "the most poetical thing, more poetical than the flowers …",
+      "verb": "is not being",
+      "object": "sick",
+      "side_clauses": 0
+     }
+    }
+   ],
+   [
+    {
+     "text": "\"Really,\" said Gregory superciliously, \"the examples you choose — \""
+    }
+   ],
+   [
+    {
+     "text": "\"I beg your pardon,\" said Syme grimly, \"I forgot we had abolished all conventions.\""
+    }
+   ],
+   [
+    {
+     "text": "For the first time a red patch appeared on Gregory's forehead."
+    }
+   ],
+   [
+    {
+     "text": "\"You don't expect me,\" he said, \"to revolutionise society on this lawn ?\""
+    }
+   ],
+   [
+    {
+     "text": "Syme looked straight into his eyes and smiled sweetly."
+    }
+   ],
+   [
+    {
+     "text": "\"No, I don't,\" he said; \"but I suppose that if you were serious about your anarchism, that is exactly what you would do.\""
+    }
+   ],
+   [
+    {
+     "text": "Gregory's big bull's eyes blinked suddenly like those of an angry lion, and one could almost fancy that his red mane rose."
+    }
+   ],
+   [
+    {
+     "text": "\"Don't you think, then,\" he said in a dangerous voice, \"that I am serious about my anarchism?\""
+    }
+   ],
+   [
+    {
+     "text": "\"I beg your pardon ?\" said Syme."
+    }
+   ],
+   [
+    {
+     "text": "\"Am I not serious about my anarchism ?\" cried Gregory, with knotted fists."
+    }
+   ],
+   [
+    {
+     "text": "\"My dear fellow!\" said Syme, and strolled away."
+    }
+   ],
+   [
+    {
+     "text": "With surprise, but with a curious pleasure, he found Rosamond Gregory still in his company."
+    }
+   ],
+   [
+    {
+     "text": "\"Mr. Syme,\" she said, \"do the people who talk like you and my brother often mean what they say ? "
+    },
+    {
+     "text": "Do you mean what you say now ?\""
+    }
+   ],
+   [
+    {
+     "text": "Syme smiled."
+    }
+   ],
+   [
+    {
+     "text": "\"Do you ?\" he asked."
+    }
+   ],
+   [
+    {
+     "text": "\"What do you mean ?\" asked the girl, with grave eyes."
+    }
+   ],
+   [
+    {
+     "text": "\"My dear Miss Gregory,\" said Syme gently, \"there are many kinds of sincerity and insincerity. "
+    },
+    {
+     "text": "When you say 'thank you' for the salt, do you mean what you say ? "
+    },
+    {
+     "text": "No. "
+    },
+    {
+     "text": "When you say 'the world is round,' do you mean what you say ? "
+    },
+    {
+     "text": "No. "
+    },
+    {
+     "text": "It is true, but you don't mean it. "
+    },
+    {
+     "text": "Now, sometimes a man like your brother really finds a thing he does mean. "
+    },
+    {
+     "text": "It may be only a half-truth, quarter-truth, tenth-truth; but then he says more than he means — from sheer force of meaning it.\"",
+     "core": {
+      "length": 25,
+      "subject": "It",
+      "verb": "may be",
+      "object": "only a half - truth, quarter - …",
+      "side_clauses": 2
+     }
+    }
+   ],
+   [
+    {
+     "text": "She was looking at him from under level brows; her face was grave and open, and there had fallen upon it the shadow of that unreasoning responsibility which is at the bottom of the most frivolous woman, the maternal watch which is as old as the world.",
+     "core": {
+      "length": 47,
+      "subject": "her face",
+      "verb": "was",
+      "object": "grave and open",
+      "side_clauses": 4
+     }
+    }
+   ],
+   [
+    {
+     "text": "\"Is he really an anarchist, then?\" "
+    },
+    {
+     "text": "she asked."
+    }
+   ],
+   [
+    {
+     "text": "\"Only in that sense I speak of,\" replied Syme; \"or if you prefer it, in that nonsense.\""
+    }
+   ],
+   [
+    {
+     "text": "She drew her broad brows together and said abruptly —"
+    }
+   ],
+   [
+    {
+     "text": "\"He wouldn't really use — bombs or that sort of thing?\""
+    }
+   ],
+   [
+    {
+     "text": "Syme broke into a great laugh, that seemed too large for his slight and somewhat dandified figure."
+    }
+   ],
+   [
+    {
+     "text": "\"Good Lord, no!\" "
+    },
+    {
+     "text": "he said, \"that has to be done anonymously.\""
+    }
+   ],
+   [
+    {
+     "text": "And at that the corners of her own mouth broke into a smile, and she thought with a simultaneous pleasure of Gregory's absurdity and of his safety.",
+     "core": {
+      "length": 27,
+      "subject": "the corners of her own mouth",
+      "verb": "broke",
+      "object": null,
+      "side_clauses": 1
+     }
+    }
+   ],
+   [
+    {
+     "text": "Syme strolled with her to a seat in the corner of the garden, and continued to pour out his opinions. "
+    },
+    {
+     "text": "For he was a sincere man, and in spite of his superficial airs and graces, at root a humble one. "
+    },
+    {
+     "text": "And it is always the humble man who talks too much; the proud man watches himself too closely. "
+    },
+    {
+     "text": "He defended respectability with violence and exaggeration. "
+    },
+    {
+     "text": "He grew passionate in his praise of tidiness and propriety. "
+    },
+    {
+     "text": "All the time there was a smell of lilac all round him. "
+    },
+    {
+     "text": "Once he heard very faintly in some distant street a barrel-organ begin to play, and it seemed to him that his heroic words were moving to a tiny tune from under or beyond the world.",
+     "core": {
+      "length": 36,
+      "subject": "a barrel - organ",
+      "verb": "begin",
+      "object": null,
+      "side_clauses": 4
+     }
+    }
+   ],
+   [
+    {
+     "text": "He stared and talked at the girl's red hair and amused face for what seemed to be a few minutes; and then, feeling that the groups in such a place should mix, rose to his feet. ",
+     "core": {
+      "length": 36,
+      "subject": "He",
+      "verb": "stared",
+      "object": null,
+      "side_clauses": 4
+     }
+    },
+    {
+     "text": "To his astonishment, he discovered the whole garden empty. "
+    },
+    {
+     "text": "Everyone had gone long ago, and he went himself with a rather hurried apology. "
+    },
+    {
+     "text": "He left with a sense of champagne in his head, which he could not afterwards explain. "
+    },
+    {
+     "text": "In the wild events which were to follow this girl had no part at all; he never saw her again until all his tale was over. ",
+     "core": {
+      "length": 26,
+      "subject": "he",
+      "verb": "never saw",
+      "object": "her",
+      "side_clauses": 4
+     }
+    },
+    {
+     "text": "And yet, in some indescribable way, she kept recurring like a motive in music through all his mad adventures afterwards, and the glory of her strange hair ran like a red thread through those dark and ill-drawn tapestries of the night. ",
+     "core": {
+      "length": 42,
+      "subject": "she",
+      "verb": "kept",
+      "object": null,
+      "side_clauses": 3
+     }
+    },
+    {
+     "text": "For what followed was so improbable, that it might well have been a dream."
+    }
+   ],
+   [
+    {
+     "text": "When Syme went out into the starlit street, he found it for the moment empty. "
+    },
+    {
+     "text": "Then he realised (in some odd way) that the silence was rather a living silence than a dead one. "
+    },
+    {
+     "text": "Directly outside the door stood a street lamp, whose gleam gilded the leaves of the tree that bent out over the fence behind him. "
+    },
+    {
+     "text": "About a foot from the lamp-post stood a figure almost as rigid and motionless as the lamp-post itself. "
+    },
+    {
+     "text": "The tall hat and long frock coat were black; the face, in an abrupt shadow, was almost as dark. "
+    },
+    {
+     "text": "Only a fringe of fiery hair against the light, and also something aggressive in the attitude, proclaimed that it was the poet Gregory. "
+    },
+    {
+     "text": "He had something of the look of a masked bravo waiting sword in hand for his foe."
+    }
+   ],
+   [
+    {
+     "text": "He made a sort of doubtful salute, which Syme somewhat more formally returned."
+    }
+   ],
+   [
+    {
+     "text": "\"I was waiting for you,\" said Gregory. "
+    },
+    {
+     "text": "\"Might I have a moment's conversation?\""
+    }
+   ],
+   [
+    {
+     "text": "\"Certainly. "
+    },
+    {
+     "text": "About what?\" asked Syme in a sort of weak wonder."
+    }
+   ],
+   [
+    {
+     "text": "Gregory struck out with his stick at the lamp-post, and then at the tree. "
+    },
+    {
+     "text": "\"About this and this,\" he cried; \"about order and anarchy. "
+    },
+    {
+     "text": "There is your precious order, that lean, iron lamp, ugly and barren; and there is anarchy, rich, living, reproducing itself — there is anarchy, splendid in green and gold.\"",
+     "core": {
+      "length": 28,
+      "subject": "there",
+      "verb": "is",
+      "object": "anarchy",
+      "side_clauses": 4
+     }
+    }
+   ],
+   [
+    {
+     "text": "\"All the same,\" replied Syme patiently, \"just at present you only see the tree by the light of the lamp. "
+    },
+    {
+     "text": "I wonder when you would ever see the lamp by the light of the tree.\" "
+    },
+    {
+     "text": "Then after a pause he said, \"But may I ask if you have been standing out here in the dark only to resume our little argument?\"",
+     "core": {
+      "length": 26,
+      "subject": "he",
+      "verb": "said",
+      "object": null,
+      "side_clauses": 3
+     }
+    }
+   ],
+   [
+    {
+     "text": "\"No,\" cried out Gregory, in a voice that rang down the street, \"I did not stand here to resume our argument, but to end it for ever.\"",
+     "core": {
+      "length": 27,
+      "subject": "I",
+      "verb": "did not stand",
+      "object": null,
+      "side_clauses": 4
+     }
+    }
+   ],
+   [
+    {
+     "text": "The silence fell again, and Syme, though he understood nothing, listened instinctively for something serious. "
+    },
+    {
+     "text": "Gregory began in a smooth voice and with a rather bewildering smile."
+    }
+   ],
+   [
+    {
+     "text": "\"Mr. Syme,\" he said, \"this evening you succeeded in doing something rather remarkable. "
+    },
+    {
+     "text": "You did something to me that no man born of woman has ever succeeded in doing before.\""
+    }
+   ],
+   [
+    {
+     "text": "\"Indeed!\""
+    }
+   ],
+   [
+    {
+     "text": "\"Now I remember,\" resumed Gregory reflectively, \"one other person succeeded in doing it. "
+    },
+    {
+     "text": "The captain of a penny steamer (if I remember correctly) at Southend. "
+    },
+    {
+     "text": "You have irritated me.\""
+    }
+   ],
+   [
+    {
+     "text": "\"I am very sorry,\" replied Syme with gravity."
+    }
+   ],
+   [
+    {
+     "text": "\"I am afraid my fury and your insult are too shocking to be wiped out even with an apology,\" said Gregory very calmly. "
+    },
+    {
+     "text": "\"No duel could wipe it out. "
+    },
+    {
+     "text": "If I struck you dead I could not wipe it out. "
+    },
+    {
+     "text": "There is only one way by which that insult can be erased, and that way I choose. "
+    },
+    {
+     "text": "I am going, at the possible sacrifice of my life and honour, to prove to you that you were wrong in what you said.\""
+    }
+   ],
+   [
+    {
+     "text": "\"In what I said?\""
+    }
+   ],
+   [
+    {
+     "text": "\"You said I was not serious about being an anarchist.\""
+    }
+   ],
+   [
+    {
+     "text": "\"There are degrees of seriousness,\" replied Syme. "
+    },
+    {
+     "text": "\"I have never doubted that you were perfectly sincere in this sense, that you thought what you said well worth saying, that you thought a paradox might wake men up to a neglected truth.\"",
+     "core": {
+      "length": 34,
+      "subject": "you",
+      "verb": "thought",
+      "object": null,
+      "side_clauses": 6
+     }
+    }
+   ],
+   [
+    {
+     "text": "Gregory stared at him steadily and painfully."
+    }
+   ],
+   [
+    {
+     "text": "\"And in no other sense,\" he asked, \"you think me serious? "
+    },
+    {
+     "text": "You think me a flaneur who lets fall occasional truths. "
+    },
+    {
+     "text": "You do not think that in a deeper, a more deadly sense, I am serious.\""
+    }
+   ],
+   [
+    {
+     "text": "Syme struck his stick violently on the stones of the road."
+    }
+   ],
+   [
+    {
+     "text": "\"Serious!\" he cried. "
+    },
+    {
+     "text": "\"Good Lord! is this street serious? "
+    },
+    {
+     "text": "Are these damned Chinese lanterns serious? "
+    },
+    {
+     "text": "Is the whole caboodle serious? "
+    },
+    {
+     "text": "One comes here and talks a pack of bosh, and perhaps some sense as well, but I should think very little of a man who didn't keep something in the background of his life that was more serious than all this talking — something more serious, whether it was religion or only drink.\"",
+     "core": {
+      "length": 52,
+      "subject": "One",
+      "verb": "comes",
+      "object": null,
+      "side_clauses": 5
+     }
+    }
+   ],
+   [
+    {
+     "text": "\"Very well,\" said Gregory, his face darkening, \"you shall see something more serious than either drink or religion.\""
+    }
+   ],
+   [
+    {
+     "text": "Syme stood waiting with his usual air of mildness until Gregory again opened his lips."
+    }
+   ],
+   [
+    {
+     "text": "\"You spoke just now of having a religion. "
+    },
+    {
+     "text": "Is it really true that you have one?\""
+    }
+   ],
+   [
+    {
+     "text": "\"Oh,\" said Syme with a beaming smile, \"we are all Catholics now.\""
+    }
+   ],
+   [
+    {
+     "text": "\"Then may I ask you to swear by whatever gods or saints your religion involves that you will not reveal what I am now going to tell you to any son of Adam, and especially not to the police? ",
+     "core": {
+      "length": 39,
+      "subject": "I",
+      "verb": "may ask",
+      "object": "you",
+      "side_clauses": 5
+     }
+    },
+    {
+     "text": "Will you swear that! "
+    },
+    {
+     "text": "If you will take upon yourself this awful abnegations if you will consent to burden your soul with a vow that you should never make and a knowledge you should never dream about, I will promise you in return — \"",
+     "core": {
+      "length": 39,
+      "subject": "I",
+      "verb": "will promise",
+      "object": "you",
+      "side_clauses": 5
+     }
+    }
+   ],
+   [
+    {
+     "text": "\"You will promise me in return?\" "
+    },
+    {
+     "text": "inquired Syme, as the other paused."
+    }
+   ],
+   [
+    {
+     "text": "\"I will promise you a very entertaining evening.\" "
+    },
+    {
+     "text": "Syme suddenly took off his hat."
+    }
+   ],
+   [
+    {
+     "text": "\"Your offer,\" he said, \"is far too idiotic to be declined. "
+    },
+    {
+     "text": "You say that a poet is always an anarchist. "
+    },
+    {
+     "text": "I disagree; but I hope at least that he is always a sportsman. "
+    },
+    {
+     "text": "Permit me, here and now, to swear as a Christian, and promise as a good comrade and a fellow-artist, that I will not report anything of this, whatever it is, to the police. ",
+     "core": {
+      "length": 34,
+      "subject": null,
+      "verb": "Permit",
+      "object": "me",
+      "side_clauses": 3
+     }
+    },
+    {
+     "text": "And now, in the name of Colney Hatch, what is it?\""
+    }
+   ],
+   [
+    {
+     "text": "\"I think,\" said Gregory, with placid irrelevancy, \"that we will call a cab.\""
+    }
+   ],
+   [
+    {
+     "text": "He gave two long whistles, and a hansom came rattling down the road. "
+    },
+    {
+     "text": "The two got into it in silence. "
+    },
+    {
+     "text": "Gregory gave through the trap the address of an obscure public-house on the Chiswick bank of the river. "
+    },
+    {
+     "text": "The cab whisked itself away again, and in it these two fantastics quitted their fantastic town."
+    }
+   ]
+  ]
+ },
  "difficulty": {
   "library": "NLTK",
   "words": 3521,
@@ -108,6 +1210,66 @@
     "word": "caboodle",
     "count": 1,
     "gloss": "any collection in its entirety",
+    "kind": "modern sense"
+   },
+   {
+    "word": "cant",
+    "count": 1,
+    "gloss": "stock phrases that have become nonsense through endless repetition",
+    "kind": "modern sense"
+   },
+   {
+    "word": "centre",
+    "count": 1,
+    "gloss": "a low-lying region in central France",
+    "kind": "modern sense"
+   },
+   {
+    "word": "cockney",
+    "count": 1,
+    "gloss": "a native of the east end of London",
+    "kind": "modern sense"
+   },
+   {
+    "word": "colours",
+    "count": 1,
+    "gloss": "a distinguishing emblem",
+    "kind": "modern sense"
+   },
+   {
+    "word": "comets",
+    "count": 1,
+    "gloss": "(astronomy) a relatively small extraterrestrial body consisting of a frozen mass that travels around the sun in a highly elliptical orbit",
+    "kind": "modern sense"
+   },
+   {
+    "word": "dandified",
+    "count": 1,
+    "gloss": "dress like a dandy",
+    "kind": "modern sense"
+   },
+   {
+    "word": "didactic",
+    "count": 1,
+    "gloss": "instructive (especially excessively)",
+    "kind": "modern sense"
+   },
+   {
+    "word": "digestions",
+    "count": 1,
+    "gloss": "the process of decomposing organic matter (as in sewage) by bacteria or by chemical action or heat",
+    "kind": "modern sense"
+   },
+   {
+    "word": "dwarfish",
+    "count": 1,
+    "gloss": "atypically small",
+    "kind": "modern sense"
+   },
+   {
+    "word": "empyrean",
+    "count": 1,
+    "gloss": "the apparent surface of the imaginary sphere on which celestial bodies appear to be projected",
     "kind": "modern sense"
    }
   ]

@@ -152,3 +152,24 @@ def cores(doc, limit=5, min_len=30):
     longs = [s for s in doc.sents if sum(t.is_alpha for t in s) >= min_len]
     longs.sort(key=lambda s: -sum(t.is_alpha for t in s))
     return {"library": "spaCy", "items": [core(s) for s in longs[:limit]]}
+
+
+def pages(nlp, text, min_core=25):
+    """The whole chapter as paragraphs of sentences, for the pencil pacer.
+
+    Sentences of min_core words or more carry their core (who, did, what)
+    so the page can write it in the margin when the reader reaches them.
+    """
+    paras = [p for p in text.split("\n\n") if p.strip()]
+    out = []
+    for doc in nlp.pipe(paras):
+        sents = []
+        for s in doc.sents:
+            entry = {"text": s.text_with_ws}
+            if sum(t.is_alpha for t in s) >= min_core:
+                c = core(s)
+                c.pop("sentence")
+                entry["core"] = c
+            sents.append(entry)
+        out.append(sents)
+    return {"library": "spaCy", "paragraphs": out}

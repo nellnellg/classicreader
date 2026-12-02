@@ -83,9 +83,9 @@ def main():
         doc = nlp(text)
         out = dict(
             book,
-            excerpt=excerpt(text),
+            pages=spacy_tools.pages(nlp, text),
             difficulty=nltk_tools.difficulty(text),
-            glossary=nltk_tools.glossary(text, stems),
+            glossary=nltk_tools.glossary(text, stems, limit=25),
             cast=spacy_tools.cast(doc),
             cores=spacy_tools.cores(doc),
         )

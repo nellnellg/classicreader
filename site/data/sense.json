@@ -3,7 +3,388 @@
  "title": "Sense and Sensibility",
  "author": "Jane Austen",
  "year": 1811,
- "excerpt": "The family of Dashwood had long been settled in Sussex. Their estate was large, and their residence was at Norland Park, in the centre of their property, where, for many generations, they had lived in so respectable a manner as to engage the general good opinion of their surrounding acquaintance. The late owner of this estate was a single man, who lived to a very advanced age, and who for many years of his life, had a constant companion and housekeeper in his sister. But her death, which happened ten years before his own, produced a great alteration in his home; for to supply her loss, he invited and received into his house the family of his nephew Mr. Henry Dashwood, the legal inheritor of the Norland estate, and the person to whom he intended to bequeath it. In the society of his nephew and niece, and their children, the old Gentleman's days were comfortably spent. His attachment to them all increased. The constant attention of Mr. and Mrs. Henry Dashwood to his wishes, which proceeded not merely from interest, but from goodness of heart, gave him every degree of solid comfort which his age could receive; and the cheerfulness of the children added a relish to his existence.\n\nBy a former marriage, Mr. Henry Dashwood had one son: by his present lady, three daughters. The son, a steady respectable young man, was amply provided for by the fortune of his mother, which had been large, and half of which devolved on him on his coming of age. By his own marriage, likewise, which happened soon afterwards, he added to his wealth. To him therefore the succession to the Norland estate was not so really important as to his sisters; for their fortune, independent of what might arise to them from their father's inheriting that property, could be but small. Their mother had nothing, and their father only seven thousand pounds in his own disposal; for the remaining moiety of his first wife's fortune was also secured to her child, and he had only a life-interest in it.",
+ "pages": {
+  "library": "spaCy",
+  "paragraphs": [
+   [
+    {
+     "text": "The family of Dashwood had long been settled in Sussex. "
+    },
+    {
+     "text": "Their estate was large, and their residence was at Norland Park, in the centre of their property, where, for many generations, they had lived in so respectable a manner as to engage the general good opinion of their surrounding acquaintance. ",
+     "core": {
+      "length": 40,
+      "subject": "Their estate",
+      "verb": "was",
+      "object": "large",
+      "side_clauses": 3
+     }
+    },
+    {
+     "text": "The late owner of this estate was a single man, who lived to a very advanced age, and who for many years of his life, had a constant companion and housekeeper in his sister. ",
+     "core": {
+      "length": 34,
+      "subject": "The late owner of this estate",
+      "verb": "was",
+      "object": "a single man, who lived to a …",
+      "side_clauses": 2
+     }
+    },
+    {
+     "text": "But her death, which happened ten years before his own, produced a great alteration in his home; for to supply her loss, he invited and received into his house the family of his nephew Mr. Henry Dashwood, the legal inheritor of the Norland estate, and the person to whom he intended to bequeath it. ",
+     "core": {
+      "length": 53,
+      "subject": "he",
+      "verb": "invited",
+      "object": null,
+      "side_clauses": 5
+     }
+    },
+    {
+     "text": "In the society of his nephew and niece, and their children, the old Gentleman's days were comfortably spent. "
+    },
+    {
+     "text": "His attachment to them all increased. "
+    },
+    {
+     "text": "The constant attention of Mr. and Mrs. Henry Dashwood to his wishes, which proceeded not merely from interest, but from goodness of heart, gave him every degree of solid comfort which his age could receive; and the cheerfulness of the children added a relish to his existence.",
+     "core": {
+      "length": 45,
+      "subject": null,
+      "verb": "attention",
+      "object": null,
+      "side_clauses": 4
+     }
+    }
+   ],
+   [
+    {
+     "text": "By a former marriage, Mr. Henry Dashwood had one son: by his present lady, three daughters. "
+    },
+    {
+     "text": "The son, a steady respectable young man, was amply provided for by the fortune of his mother, which had been large, and half of which devolved on him on his coming of age. ",
+     "core": {
+      "length": 33,
+      "subject": "The son, a steady respectable young man,",
+      "verb": "was provided",
+      "object": null,
+      "side_clauses": 2
+     }
+    },
+    {
+     "text": "By his own marriage, likewise, which happened soon afterwards, he added to his wealth. "
+    },
+    {
+     "text": "To him therefore the succession to the Norland estate was not so really important as to his sisters; for their fortune, independent of what might arise to them from their father's inheriting that property, could be but small. ",
+     "core": {
+      "length": 38,
+      "subject": null,
+      "verb": "could be",
+      "object": "but small",
+      "side_clauses": 1
+     }
+    },
+    {
+     "text": "Their mother had nothing, and their father only seven thousand pounds in his own disposal; for the remaining moiety of his first wife's fortune was also secured to her child, and he had only a life-interest in it.",
+     "core": {
+      "length": 39,
+      "subject": null,
+      "verb": "was secured",
+      "object": null,
+      "side_clauses": 2
+     }
+    }
+   ],
+   [
+    {
+     "text": "The old gentleman died: his will was read, and like almost every other will, gave as much disappointment as pleasure. "
+    },
+    {
+     "text": "He was neither so unjust, nor so ungrateful, as to leave his estate from his nephew; — but he left it to him on such terms as destroyed half the value of the bequest. ",
+     "core": {
+      "length": 33,
+      "subject": "He",
+      "verb": "was",
+      "object": "neither so unjust, nor so ungrateful, …",
+      "side_clauses": 3
+     }
+    },
+    {
+     "text": "Mr. Dashwood had wished for it more for the sake of his wife and daughters than for himself or his son; — but to his son, and his son's son, a child of four years old, it was secured, in such a way, as to leave to himself no power of providing for those who were most dear to him, and who most needed a provision by any charge on the estate, or by any sale of its valuable woods. ",
+     "core": {
+      "length": 78,
+      "subject": "it",
+      "verb": "was secured",
+      "object": null,
+      "side_clauses": 4
+     }
+    },
+    {
+     "text": "The whole was tied up for the benefit of this child, who, in occasional visits with his father and mother at Norland, had so far gained on the affections of his uncle, by such attractions as are by no means unusual in children of two or three years old; an imperfect articulation, an earnest desire of having his own way, many cunning tricks, and a great deal of noise, as to outweigh all the value of all the attention which, for years, he had received from his niece and her daughters. ",
+     "core": {
+      "length": 91,
+      "subject": "The whole an imperfect articulation, an earnest desire of …",
+      "verb": "was tied",
+      "object": null,
+      "side_clauses": 4
+     }
+    },
+    {
+     "text": "He meant not to be unkind, however, and, as a mark of his affection for the three girls, he left them a thousand pounds a-piece.",
+     "core": {
+      "length": 26,
+      "subject": "He",
+      "verb": "meant",
+      "object": null,
+      "side_clauses": 2
+     }
+    }
+   ],
+   [
+    {
+     "text": "Mr. Dashwood's disappointment was, at first, severe; but his temper was cheerful and sanguine; and he might reasonably hope to live many years, and by living economically, lay by a considerable sum from the produce of an estate already large, and capable of almost immediate improvement. ",
+     "core": {
+      "length": 45,
+      "subject": "Mr. Dashwood 's disappointment",
+      "verb": "was",
+      "object": "severe",
+      "side_clauses": 4
+     }
+    },
+    {
+     "text": "But the fortune, which had been so tardy in coming, was his only one twelvemonth. "
+    },
+    {
+     "text": "He survived his uncle no longer; and ten thousand pounds, including the late legacies, was all that remained for his widow and daughters."
+    }
+   ],
+   [
+    {
+     "text": "His son was sent for as soon as his danger was known, and to him Mr. Dashwood recommended, with all the strength and urgency which illness could command, the interest of his mother-in-law and sisters.",
+     "core": {
+      "length": 36,
+      "subject": "His son",
+      "verb": "was sent",
+      "object": null,
+      "side_clauses": 3
+     }
+    }
+   ],
+   [
+    {
+     "text": "Mr. John Dashwood had not the strong feelings of the rest of the family; but he was affected by a recommendation of such a nature at such a time, and he promised to do every thing in his power to make them comfortable. ",
+     "core": {
+      "length": 42,
+      "subject": "Mr. John Dashwood",
+      "verb": "not had",
+      "object": "the strong feelings of the rest of the …",
+      "side_clauses": 4
+     }
+    },
+    {
+     "text": "His father was rendered easy by such an assurance, and Mr. John Dashwood had then leisure to consider how much there might prudently be in his power to do for them.",
+     "core": {
+      "length": 30,
+      "subject": "His father",
+      "verb": "was rendered",
+      "object": "easy",
+      "side_clauses": 4
+     }
+    }
+   ],
+   [
+    {
+     "text": "He was not an ill-disposed young man, unless to be rather cold hearted and rather selfish is to be ill-disposed: but he was, in general, well respected; for he conducted himself with propriety in the discharge of his ordinary duties. ",
+     "core": {
+      "length": 42,
+      "subject": "He",
+      "verb": "not was",
+      "object": "an ill - disposed young man",
+      "side_clauses": 5
+     }
+    },
+    {
+     "text": "Had he married a more amiable woman, he might have been made still more respectable than he was: — he might even have been made amiable himself; for he was very young when he married, and very fond of his wife. ",
+     "core": {
+      "length": 40,
+      "subject": "he",
+      "verb": "was",
+      "object": "very young",
+      "side_clauses": 5
+     }
+    },
+    {
+     "text": "But Mrs. John Dashwood was a strong caricature of himself; — more narrow-minded and selfish."
+    }
+   ],
+   [
+    {
+     "text": "When he gave his promise to his father, he meditated within himself to increase the fortunes of his sisters by the present of a thousand pounds a-piece. ",
+     "core": {
+      "length": 28,
+      "subject": "he",
+      "verb": "meditated",
+      "object": null,
+      "side_clauses": 2
+     }
+    },
+    {
+     "text": "He then really thought himself equal to it. "
+    },
+    {
+     "text": "The prospect of four thousand a-year, in addition to his present income, besides the remaining half of his own mother's fortune, warmed his heart, and made him feel capable of generosity. ",
+     "core": {
+      "length": 32,
+      "subject": "The prospect of four thousand a - year",
+      "verb": "warmed",
+      "object": "his heart",
+      "side_clauses": 2
+     }
+    },
+    {
+     "text": "— \"Yes, he would give them three thousand pounds: it would be liberal and handsome! "
+    },
+    {
+     "text": "It would be enough to make them completely easy. "
+    },
+    {
+     "text": "Three thousand pounds! "
+    },
+    {
+     "text": "he could spare so considerable a sum with little inconvenience.\" "
+    },
+    {
+     "text": "— He thought of it all day long, and for many days successively, and he did not repent."
+    }
+   ],
+   [
+    {
+     "text": "No sooner was his father's funeral over, than Mrs. John Dashwood, without sending any notice of her intention to her mother-in-law, arrived with her child and their attendants. ",
+     "core": {
+      "length": 29,
+      "subject": "his father 's funeral over",
+      "verb": "was",
+      "object": null,
+      "side_clauses": 1
+     }
+    },
+    {
+     "text": "No one could dispute her right to come; the house was her husband's from the moment of his father's decease; but the indelicacy of her conduct was so much the greater, and to a woman in Mrs. Dashwood's situation, with only common feelings, must have been highly unpleasing; — but in HER mind there was a sense of honor so keen, a generosity so romantic, that any offence of the kind, by whomsoever given or received, was to her a source of immoveable disgust. ",
+     "core": {
+      "length": 82,
+      "subject": "the house",
+      "verb": "was",
+      "object": "her husband 's",
+      "side_clauses": 8
+     }
+    },
+    {
+     "text": "Mrs. John Dashwood had never been a favourite with any of her husband's family; but she had had no opportunity, till the present, of shewing them with how little attention to the comfort of other people she could act when occasion required it.",
+     "core": {
+      "length": 42,
+      "subject": "Mrs. John Dashwood",
+      "verb": "had never been",
+      "object": "a favourite with any of her husband 's …",
+      "side_clauses": 2
+     }
+    }
+   ],
+   [
+    {
+     "text": "So acutely did Mrs. Dashwood feel this ungracious behaviour, and so earnestly did she despise her daughter-in-law for it, that, on the arrival of the latter, she would have quitted the house for ever, had not the entreaty of her eldest girl induced her first to reflect on the propriety of going, and her own tender love for all her three children determined her afterwards to stay, and for their sakes avoid a breach with their brother.",
+     "core": {
+      "length": 78,
+      "subject": "Mrs. Dashwood",
+      "verb": "did feel",
+      "object": "this ungracious behaviour",
+      "side_clauses": 7
+     }
+    }
+   ],
+   [
+    {
+     "text": "Elinor, this eldest daughter, whose advice was so effectual, possessed a strength of understanding, and coolness of judgment, which qualified her, though only nineteen, to be the counsellor of her mother, and enabled her frequently to counteract, to the advantage of them all, that eagerness of mind in Mrs. Dashwood which must generally have led to imprudence. ",
+     "core": {
+      "length": 56,
+      "subject": "Elinor,",
+      "verb": "possessed",
+      "object": "a strength of understanding",
+      "side_clauses": 6
+     }
+    },
+    {
+     "text": "She had an excellent heart; — her disposition was affectionate, and her feelings were strong; but she knew how to govern them: it was a knowledge which her mother had yet to learn; and which one of her sisters had resolved never to be taught.",
+     "core": {
+      "length": 44,
+      "subject": "her disposition",
+      "verb": "was",
+      "object": "affectionate",
+      "side_clauses": 9
+     }
+    }
+   ],
+   [
+    {
+     "text": "Marianne's abilities were, in many respects, quite equal to Elinor's. "
+    },
+    {
+     "text": "She was sensible and clever; but eager in everything: her sorrows, her joys, could have no moderation. "
+    },
+    {
+     "text": "She was generous, amiable, interesting: she was everything but prudent. "
+    },
+    {
+     "text": "The resemblance between her and her mother was strikingly great."
+    }
+   ],
+   [
+    {
+     "text": "Elinor saw, with concern, the excess of her sister's sensibility; but by Mrs. Dashwood it was valued and cherished. "
+    },
+    {
+     "text": "They encouraged each other now in the violence of their affliction. "
+    },
+    {
+     "text": "The agony of grief which overpowered them at first, was voluntarily renewed, was sought for, was created again and again. "
+    },
+    {
+     "text": "They gave themselves up wholly to their sorrow, seeking increase of wretchedness in every reflection that could afford it, and resolved against ever admitting consolation in future. ",
+     "core": {
+      "length": 27,
+      "subject": "They",
+      "verb": "gave",
+      "object": "themselves",
+      "side_clauses": 3
+     }
+    },
+    {
+     "text": "Elinor, too, was deeply afflicted; but still she could struggle, she could exert herself. "
+    },
+    {
+     "text": "She could consult with her brother, could receive her sister-in-law on her arrival, and treat her with proper attention; and could strive to rouse her mother to similar exertion, and encourage her to similar forbearance.",
+     "core": {
+      "length": 37,
+      "subject": "She",
+      "verb": "could consult",
+      "object": null,
+      "side_clauses": 5
+     }
+    }
+   ],
+   [
+    {
+     "text": "Margaret, the other sister, was a good-humored, well-disposed girl; but as she had already imbibed a good deal of Marianne's romance, without having much of her sense, she did not, at thirteen, bid fair to equal her sisters at a more advanced period of life.",
+     "core": {
+      "length": 47,
+      "subject": "Margaret, the other sister,",
+      "verb": "was",
+      "object": "a good - humored, well - disposed …",
+      "side_clauses": 3
+     }
+    }
+   ]
+  ]
+ },
  "difficulty": {
   "library": "NLTK",
   "words": 1523,
@@ -108,6 +489,66 @@
     "word": "imprudence",
     "count": 1,
     "gloss": "a lack of caution in practical affairs",
+    "kind": "modern sense"
+   },
+   {
+    "word": "inconvenience",
+    "count": 1,
+    "gloss": "an inconvenient discomfort",
+    "kind": "modern sense"
+   },
+   {
+    "word": "indelicacy",
+    "count": 1,
+    "gloss": "the trait of being indelicate and offensive",
+    "kind": "modern sense"
+   },
+   {
+    "word": "inheritor",
+    "count": 1,
+    "gloss": "a person who is entitled by law or by the terms of a will to inherit the estate of another",
+    "kind": "modern sense"
+   },
+   {
+    "word": "moiety",
+    "count": 1,
+    "gloss": "one of two (approximately) equal parts",
+    "kind": "modern sense"
+   },
+   {
+    "word": "offence",
+    "count": 1,
+    "gloss": "the action of attacking an enemy",
+    "kind": "modern sense"
+   },
+   {
+    "word": "overpowered",
+    "count": 1,
+    "gloss": "overcome by superior force",
+    "kind": "modern sense"
+   },
+   {
+    "word": "prudent",
+    "count": 1,
+    "gloss": "careful and sensible; marked by sound judgment",
+    "kind": "modern sense"
+   },
+   {
+    "word": "prudently",
+    "count": 1,
+    "gloss": "in a prudent manner",
+    "kind": "modern sense"
+   },
+   {
+    "word": "repent",
+    "count": 1,
+    "gloss": "turn away from sin or do penitence",
+    "kind": "modern sense"
+   },
+   {
+    "word": "sanguine",
+    "count": 1,
+    "gloss": "a blood-red color",
     "kind": "modern sense"
    }
   ]

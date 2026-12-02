@@ -125,7 +125,7 @@ def test_every_book_has_four_labeled_panels():
         assert d["glossary"]["library"] == "NLTK"
         assert d["cast"]["library"] == "spaCy"
         assert d["cores"]["library"] == "spaCy"
-        assert d["excerpt"] and d["glossary"]["items"] and d["cast"]["items"]
+        assert d["pages"]["paragraphs"] and d["glossary"]["items"] and d["cast"]["items"]
 
 
 @built
@@ -142,3 +142,12 @@ def test_live_box_files_shipped():
         assert os.path.exists(os.path.join(ROOT, "site", "nltk_data", f))
     stems = json.load(open(os.path.join(DATA, "common_stems.json")))
     assert len(stems) > 5000
+
+
+@built
+def test_pages_keep_the_whole_chapter():
+    d = json.load(open(os.path.join(DATA, "emma.json")))
+    sents = [s for p in d["pages"]["paragraphs"] for s in p]
+    assert len(sents) > 100
+    assert sents[0]["text"].startswith("Emma Woodhouse")
+    assert any("core" in s for s in sents)

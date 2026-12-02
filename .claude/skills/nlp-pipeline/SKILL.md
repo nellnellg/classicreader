@@ -18,7 +18,7 @@ description: How pipeline/build.py is laid out and the exact JSON it writes to s
 ```json
 {
   "id": "emma", "title": "Emma", "author": "Jane Austen", "year": 1815,
-  "excerpt": "first ~400 words",
+  "pages":     {"library": "spaCy", "paragraphs": [[{"text": "sentence", "core": {"length": 0, "subject": "", "verb": "", "object": "", "side_clauses": 0}}]]},
   "difficulty": {"library": "NLTK", "words": 0, "sentences": 0, "avg_sentence_len": 0.0,
                  "modern_avg": 12, "flesch": 0.0, "grade": 0.0, "band": "college"},
   "glossary":  {"library": "NLTK", "items": [{"word": "", "count": 0, "gloss": ""}]},
