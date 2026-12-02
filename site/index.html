@@ -33,10 +33,13 @@
 </header>
 
 <main class="sheet">
-  <div class="wrap">
+  <div class="wrap layout">
+    <aside class="shelf">
+      <p class="row-label">BOOKS</p>
+      <nav id="books" class="books" aria-label="Choose a book"></nav>
+    </aside>
+    <div class="content">
     <p class="lede">Classic novels are hard for real reasons: longer sentences, older words, and a big cast with formal names. ClassicReader puts a pencil in your hand. It moves you one sentence at a time, and writes the notes an expert reader would make in the margin.</p>
-
-    <nav id="books" class="books" aria-label="Choose a book"></nav>
 
     <section class="rows" id="facts" aria-label="About this chapter"></section>
 
@@ -83,6 +86,7 @@
         <div class="row-body">Public domain, from Project Gutenberg through the NLTK Gutenberg corpus. <a href="https://github.com/nellnellg/classicreader">Code, research and the agent team on GitHub</a>.</div>
       </div>
     </section>
+    </div>
   </div>
 </main>
 <script src="app.js"></script>

@@ -221,6 +221,15 @@ const ink = (() => {
   canvas.addEventListener("pointercancel", end);
   new ResizeObserver(size).observe($("#reading"));
 
+  // The cursor is a pencil whose body takes the colour of the chosen pencil.
+  function pencilCursor(body, tip) {
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><g transform='rotate(45 14 14)'><rect x='11' y='2' width='6' height='18' rx='1' fill='${body}' stroke='#3a3020' stroke-width='1'/><polygon points='11,20 17,20 14,26' fill='#e8d2a6' stroke='#3a3020' stroke-width='1'/><polygon points='13.2,24.2 14.8,24.2 14,26' fill='${tip}'/></g></svg>`;
+    document.documentElement.style.setProperty("--pencil", `url("data:image/svg+xml,${encodeURIComponent(svg)}") 5 23, crosshair`);
+  }
+  const CURSOR = { read: ["#f2c335", "#222"], yellow: ["#f2c335", "#f2c335"], red: ["#d6453a", "#d6453a"], blue: ["#3b78d8", "#3b78d8"],
+    green: ["#4caf6a", "#4caf6a"], graphite: ["#555", "#222"], eraser: ["#f3a6b5", "#f3a6b5"] };
+  pencilCursor(...CURSOR.read);
+
   $(".tray").addEventListener("click", (e) => {
     const b = e.target.closest(".tool");
     if (!b) return;
@@ -228,6 +237,7 @@ const ink = (() => {
     api.tool = b.dataset.tool;
     $$(".tool").forEach((t) => { const on = t === b; t.classList.toggle("on", on); t.setAttribute("aria-pressed", String(on)); });
     $("#reading").classList.toggle("drawing", api.tool !== "read");
+    pencilCursor(...CURSOR[api.tool]);
   });
 
   api.reset = () => { strokes = []; size(); };
